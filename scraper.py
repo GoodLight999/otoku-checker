@@ -3,14 +3,12 @@ import json
 import time
 import re
 import sys
-from copy import deepcopy
 from pathlib import Path
 from urllib.parse import urljoin
-from google import genai
-from google.genai import types
 from google.genai.errors import ClientError
 import trafilatura
 
+from gemini_config import configured_model, create_client
 from scrape_common import (
     build_session,
     decode_bytes,
@@ -22,8 +20,7 @@ from scrape_common import (
 )
 
 # --- Configuration ---
-API_KEY = os.environ.get("GEMINI_API_KEY")
-MODEL_ID = os.environ.get("GEMINI_MODEL_ID", "gemini-flash-latest")
+MODEL_ID = configured_model()
 ROOT_DIR = Path(__file__).resolve().parent
 CACHE_DIR = ROOT_DIR / "html_cache"
 DATA_FILE = ROOT_DIR / "data.json"
@@ -54,15 +51,7 @@ def get_client():
     global _client
     if _client:
         return _client
-    if not API_KEY:
-        print("FATAL ERROR: 'GEMINI_API_KEY' environment variable is missing.", flush=True)
-        sys.exit(1)
-
-    # タイムアウト180秒
-    _client = genai.Client(
-        api_key=API_KEY,
-        http_options=types.HttpOptions(timeout=180000)
-    )
+    _client = create_client()
     return _client
 
 def load_previous_output():
@@ -75,18 +64,10 @@ def load_previous_output():
         print(f"WARNING: Could not load previous data.json: {e}", flush=True)
         return {}
 
-def fallback_items(card_name, reason):
-    previous = load_previous_output()
-    stores = [
-        deepcopy(item)
-        for item in previous.get("stores", [])
-        if item.get("card_type") == card_name
-    ]
-    if stores:
-        print(f"WARNING: Using previous {card_name} data ({len(stores)} items). Reason: {reason}", flush=True)
-    else:
-        print(f"ERROR: No previous {card_name} data available. Reason: {reason}", flush=True)
-    return stores
+def extraction_failed(card_name, reason):
+    print(f"ERROR: {card_name} extraction failed: {reason}", flush=True)
+    return None
+
 
 def read_cached_html(card_name):
     cache_path = CACHE_DIR / f"{card_name}.html"
@@ -223,13 +204,14 @@ def fetch_and_extract(card_name, target_url):
     print(f"\n>>> Processing Official: {card_name}", flush=True)
     raw_html, source = get_source_html(card_name, target_url)
     if not raw_html:
-        return fallback_items(card_name, f"source html unavailable ({source})")
+        return extraction_failed(card_name, f"source html unavailable ({source})")
 
+    print(f"DEBUG: Extraction source for {card_name}: {source}", flush=True)
     content = clean_html_aggressive(raw_html, card_name)
 
     if len(content) < 100:
         print("FATAL: Content is empty!", flush=True)
-        return fallback_items(card_name, "cleaned content is empty")
+        return extraction_failed(card_name, "cleaned content is empty")
         
     with open(ROOT_DIR / f"debug_input_{card_name}.html", "w", encoding="utf-8") as f:
         f.write(content)
@@ -318,7 +300,7 @@ def fetch_and_extract(card_name, target_url):
                 continue
             else:
                 print(f"CRITICAL API ERROR: {e}", flush=True)
-                return fallback_items(card_name, "Gemini API client error")
+                return extraction_failed(card_name, "Gemini API client error")
         except Exception as e:
             print(f"WARNING: Network/Timeout Error ({e}).", flush=True)
             if attempt < max_retries - 1:
@@ -326,7 +308,7 @@ def fetch_and_extract(card_name, target_url):
                 time.sleep(20)
                 continue
             else:
-                return fallback_items(card_name, "Gemini request failed after retries")
+                return extraction_failed(card_name, "Gemini request failed after retries")
     
     try:
         with open(ROOT_DIR / f"debug_response_{card_name}.txt", "w", encoding="utf-8") as f:
@@ -337,35 +319,41 @@ def fetch_and_extract(card_name, target_url):
     try:
         cleaned_json = clean_json_text(response_text)
         data = json.loads(cleaned_json)
-        if not isinstance(data, list) or not data:
-            return fallback_items(card_name, "Gemini response did not contain store items")
+        if not isinstance(data, list) or not data or not all(
+            isinstance(item, dict) and isinstance(item.get("name"), str) and item["name"].strip()
+            for item in data
+        ):
+            return extraction_failed(card_name, "Gemini response did not contain store items")
         print(f"SUCCESS: Extracted {len(data)} items for {card_name}", flush=True)
         return data
     except Exception as e:
         print(f"JSON PARSE ERROR: {e}", flush=True)
         with open(ROOT_DIR / f"debug_error_{card_name}.txt", "w", encoding="utf-8") as f:
             f.write(str(e) + "\n\n" + response_text)
-        return fallback_items(card_name, "Gemini response was not valid JSON")
+        return extraction_failed(card_name, "Gemini response was not valid JSON")
 
 def main():
     print(f"--- INITIALIZING DEBUG SCRAPER (MODEL: {MODEL_ID}) ---", flush=True)
 
     final_stores_list = []
+    failed_cards = []
     previous_output = load_previous_output()
     meta_data = dict(previous_output.get("meta", {}))
 
     for i, (card, url) in enumerate(URLS.items()):
         items = fetch_and_extract(card, url)
-        if items:
-            base_domain = BASE_DOMAINS.get(card, "")
-            for item in items:
-                item["card_type"] = card
-                item["source_url"] = OFFICIAL_LINKS[card]
-                raw_url = item.get("official_list_url")
-                if raw_url and not raw_url.startswith("http"):
-                    item["official_list_url"] = urljoin(base_domain, raw_url)
-                    print(f"DEBUG: Fixed URL -> {item['official_list_url']}", flush=True)
-            final_stores_list.extend(items)
+        if not items:
+            failed_cards.append(card)
+            continue
+        base_domain = BASE_DOMAINS.get(card, "")
+        for item in items:
+            item["card_type"] = card
+            item["source_url"] = OFFICIAL_LINKS[card]
+            raw_url = item.get("official_list_url")
+            if raw_url and not raw_url.startswith("http"):
+                item["official_list_url"] = urljoin(base_domain, raw_url)
+                print(f"DEBUG: Fixed URL -> {item['official_list_url']}", flush=True)
+        final_stores_list.extend(items)
 
         ref_url = REFERRAL_URLS.get(card)
 
@@ -387,9 +375,9 @@ def main():
         if i < len(URLS) - 1:
             time.sleep(2)
 
-    if not final_stores_list:
-        final_stores_list = deepcopy(previous_output.get("stores", []))
-        print("WARNING: All extraction failed; keeping previous stores data.", flush=True)
+    if failed_cards:
+        print(f"ERROR: No data published; extraction failed for {', '.join(failed_cards)}.", flush=True)
+        sys.exit(1)
 
     final_output = {
         "meta": meta_data,
