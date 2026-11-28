@@ -80,13 +80,18 @@ class UpdateRecoveryTests(unittest.TestCase):
                 self.assertEqual(configured_model(), expected)
 
     def test_health_check_requires_actual_json_generation(self):
-        with patch.object(check_model, "create_client") as client:
-            generate = client.return_value.models.generate_content
+        with patch.object(check_model, "create_client") as factory:
+            context = factory.return_value
+            generate = context.__enter__.return_value.models.generate_content
             generate.return_value.text = '{"ok": true}'
             check_model.check_model_config()
+            generate.assert_called_once()
+            context.__exit__.assert_called_once_with(None, None, None)
+
             generate.side_effect = RuntimeError("404")
             with self.assertRaisesRegex(RuntimeError, "404"):
                 check_model.check_model_config()
+            self.assertEqual(context.__exit__.call_count, 2)
 
     def test_failed_generation_exits_and_keeps_existing_output(self):
         with tempfile.TemporaryDirectory() as tmp:
