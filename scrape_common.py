@@ -165,3 +165,13 @@ def is_useful_content(card_name, text, min_chars=500):
 
     markers = CONTENT_MARKERS.get(card_name, ())
     return all(marker in repaired for marker in markers)
+
+
+def extract_mufg_section_text(html):
+    """Extract the same rewards section from live HTML and from a cache."""
+    from bs4 import BeautifulSoup
+
+    target = BeautifulSoup(html, "html.parser").select_one("#anc01")
+    if target is None:
+        return None
+    return target.get_text(separator=" ", strip=True)[:95000]

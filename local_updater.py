@@ -1,6 +1,9 @@
 import os
+from html import escape
 
-from scrape_common import build_session, decode_response, headers_for, is_useful_content
+from scrape_common import (
+    build_session, decode_response, extract_mufg_section_text, headers_for, is_useful_content,
+)
 
 # --- Configuration ---
 # このスクリプトは自宅サーバー(IP制限のない環境)で実行され、
@@ -47,9 +50,16 @@ def fetch_and_save(name, url):
         raw_html = decode_response(resp)
         
         # HTMLを軽量化してから保存
-        content = clean_html_aggressive(raw_html)
-        if not is_useful_content(name, content):
-            raise ValueError("Fetched HTML does not include expected official content")
+        if name == "MUFG":
+            # Cache the text the scraper actually consumes, keeping its selector.
+            section = extract_mufg_section_text(raw_html)
+            if not is_useful_content(name, section):
+                raise ValueError("MUFG #anc01 does not include expected official content")
+            content = f'<section id="anc01">{escape(section, quote=False)}</section>\n'
+        else:
+            content = clean_html_aggressive(raw_html)
+            if not is_useful_content(name, content):
+                raise ValueError("Fetched HTML does not include expected official content")
         
         # 保存
         filepath = os.path.join(CACHE_DIR, f"{name}.html")

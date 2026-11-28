@@ -15,6 +15,7 @@ from scrape_common import (
     build_session,
     decode_bytes,
     decode_response,
+    extract_mufg_section_text,
     headers_for,
     is_useful_content,
     repair_mojibake,
@@ -162,13 +163,10 @@ def clean_html_aggressive(html_text, card_name=""):
     # MUFGのみ、BeautifulSoupで#anc01を抽出して直接返す
     if card_name == "MUFG":
         try:
-            from bs4 import BeautifulSoup
-            soup = BeautifulSoup(html_text, 'html.parser')
-            target = soup.select_one('#anc01')
-            if target:
-                section_text = target.get_text(separator=' ', strip=True)
+            section_text = extract_mufg_section_text(html_text)
+            if section_text is not None:
                 print(f"DEBUG: MUFG #anc01 extracted via BeautifulSoup ({len(section_text)} chars)", flush=True)
-                return section_text[:95000]
+                return section_text
         except Exception as e:
             print(f"WARNING: MUFG CSS selector extraction failed: {e}", flush=True)
     
