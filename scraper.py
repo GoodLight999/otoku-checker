@@ -5,7 +5,8 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import urljoin
-from google.genai.errors import ClientError
+from bs4 import BeautifulSoup
+from google.genai.errors import APIError
 import trafilatura
 
 from gemini_config import configured_model, create_client
@@ -21,6 +22,8 @@ from scrape_common import (
 
 # --- Configuration ---
 MODEL_ID = configured_model()
+FALLBACK_MODEL_ID = "gemini-3.6-flash"
+RETRYABLE_API_CODES = {429, 500, 502, 503, 504}
 ROOT_DIR = Path(__file__).resolve().parent
 CACHE_DIR = ROOT_DIR / "html_cache"
 DATA_FILE = ROOT_DIR / "data.json"
@@ -200,6 +203,47 @@ def generate_catchphrase(card_name, referral_text):
     except:
         return None
 
+def generate_store_response(prompt):
+    config = {
+        "response_mime_type": "application/json",
+        "temperature": 0.0,
+        "thinking_config": {"thinking_level": "LOW"},
+    }
+    models = tuple(dict.fromkeys((MODEL_ID, FALLBACK_MODEL_ID)))
+    for model in models:
+        for attempt in range(2):
+            print(f"DEBUG: Requesting {model} (attempt {attempt + 1})", flush=True)
+            try:
+                return get_client().models.generate_content(
+                    model=model, contents=prompt, config=config,
+                ).text
+            except APIError as e:
+                if e.code not in RETRYABLE_API_CODES:
+                    raise
+                print(f"WARNING: {model} returned HTTP {e.code}", flush=True)
+                last_error = e
+            except (TimeoutError, OSError) as e:
+                print(f"WARNING: {model} transport failed: {type(e).__name__}", flush=True)
+                last_error = e
+            if attempt == 0:
+                time.sleep(10)
+    raise last_error
+
+
+SMBC_LIST_PATHS = {
+    "サイゼリヤ": "/mem/wp/store_list/saizeriya.jsp",
+    "ケンタッキーフライドチキン": "/mem/wp/store_list/kfc.jsp",
+}
+
+
+def attach_smbc_store_links(data, html):
+    links = {a["href"] for a in BeautifulSoup(html, "html.parser").select("a[href]")}
+    for item in data:
+        path = SMBC_LIST_PATHS.get(item["name"])
+        if path and (path in links or urljoin(BASE_DOMAINS["SMBC"], path) in links):
+            item["official_list_url"] = urljoin(BASE_DOMAINS["SMBC"], path)
+
+
 def fetch_and_extract(card_name, target_url):
     print(f"\n>>> Processing Official: {card_name}", flush=True)
     raw_html, source = get_source_html(card_name, target_url)
@@ -269,47 +313,11 @@ def fetch_and_extract(card_name, target_url):
         {content}
     """
 
-    max_retries = 5
-    response_text = ""
+    try:
+        response_text = generate_store_response(prompt)
+    except Exception as e:
+        return extraction_failed(card_name, f"Gemini generation failed: {e}")
 
-    for attempt in range(max_retries):
-        try:
-            print(f"DEBUG: Requesting Gemini... (Attempt {attempt+1})", flush=True)
-            
-            response = get_client().models.generate_content(
-                model=MODEL_ID, 
-                contents=prompt,
-                config={
-                    "response_mime_type": "application/json",
-                    "temperature": 0.0,
-                    "safety_settings": [
-                        {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
-                        {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
-                        {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE"},
-                        {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
-                    ]
-                }
-            )
-            response_text = response.text
-            break 
-
-        except ClientError as e:
-            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                print(f"WARNING: Rate Limit (429). Sleeping 20s...", flush=True)
-                time.sleep(20)
-                continue
-            else:
-                print(f"CRITICAL API ERROR: {e}", flush=True)
-                return extraction_failed(card_name, "Gemini API client error")
-        except Exception as e:
-            print(f"WARNING: Network/Timeout Error ({e}).", flush=True)
-            if attempt < max_retries - 1:
-                print("Retrying in 20s...", flush=True)
-                time.sleep(20)
-                continue
-            else:
-                return extraction_failed(card_name, "Gemini request failed after retries")
-    
     try:
         with open(ROOT_DIR / f"debug_response_{card_name}.txt", "w", encoding="utf-8") as f:
             f.write(response_text if response_text else "EMPTY_RESPONSE")
@@ -324,6 +332,8 @@ def fetch_and_extract(card_name, target_url):
             for item in data
         ):
             return extraction_failed(card_name, "Gemini response did not contain store items")
+        if card_name == "SMBC":
+            attach_smbc_store_links(data, raw_html)
         print(f"SUCCESS: Extracted {len(data)} items for {card_name}", flush=True)
         return data
     except Exception as e:
