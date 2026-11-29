@@ -162,7 +162,7 @@
         "delivery": "自社配達サービスのみ対象（他社サービス経由は対象外）",
         "note": "商業施設内の店舗は対象外の場合あり。"
       },
-      "official_list_url": null,
+      "official_list_url": "https://www.smbc-card.com/mem/wp/store_list/kfc.jsp",
       "card_type": "SMBC",
       "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
     },
@@ -218,7 +218,7 @@
         "delivery": "対象外",
         "note": "商業施設内の店舗は対象外の場合あり。"
       },
-      "official_list_url": null,
+      "official_list_url": "https://www.smbc-card.com/mem/wp/store_list/saizeriya.jsp",
       "card_type": "SMBC",
       "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
     },
