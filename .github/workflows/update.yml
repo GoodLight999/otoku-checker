@@ -1,59 +1,56 @@
 name: Daily Data Update
 
 on:
+  pull_request:
+    branches: [main]
+    paths: ['scraper.py', 'scrape_common.py', 'requirements.txt', 'verify.cjs', 'test_scrape_common.py', 'index.html', 'data.json', '.github/workflows/update.yml']
   push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/update.yml'
-      - 'scraper.py'
-      - 'scrape_common.py'
-      - 'local_updater.py'
-      - 'gemini_config.py'
-      - 'check_model.py'
-      - 'test_scrape_common.py'
-      - 'html_cache/**'
+    branches: [main]
+    paths: ['scraper.py', 'scrape_common.py', 'requirements.txt', 'verify.cjs', 'test_scrape_common.py', 'index.html', '.github/workflows/update.yml']
   schedule:
-    - cron: '0 18 * * *' # 日本時間午前3時
+    - cron: '0 18 * * *' # 03:00 JST
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: otoku-update-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          
       - name: Install dependencies
-        run: |
-          pip install requests google-genai trafilatura beautifulsoup4
-
-      - name: Run preflight checks
-        run: |
-          python -m unittest test_scrape_common.py
-          python scraper.py --check-sources
-          python scraper.py --check-sources --cache-only
-          
-      - name: Run Scraper
+        run: pip install -r requirements.txt
+      - name: Run parser utility tests
+        run: python -m unittest test_scrape_common.py
+      - name: Generate from official sites
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL_ID: ${{ vars.GEMINI_MODEL_ID }}
-          # リファラルURLを環境変数としてスクリプトに渡す
           SMBC_REFERRAL_URL: ${{ vars.SMBC_REFERRAL_URL }}
           MUFG_REFERRAL_URL: ${{ vars.MUFG_REFERRAL_URL }}
         run: python scraper.py
-        
-      - name: Commit and Push
+      - name: Validate generated data and search
+        run: node verify.cjs
+      - name: Commit and push
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          git commit -m "Update store data" || exit 0
-          git pull --rebase origin main
-          git push
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data.json
+          if git diff --cached --quiet; then
+            echo 'No data change.'
+          else
+            git commit -m 'Update store data'
+            git push origin HEAD:main
+          fi

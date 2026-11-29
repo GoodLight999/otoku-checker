@@ -1,23 +1,21 @@
-name: Gemini API Health Check
+name: Search Data Health Check
 
 on:
   schedule:
-    - cron: '0 0 * * *' # 毎日午前9時にチェック
-  workflow_dispatch: # ボタン一発で手動実行
+    - cron: '0 0 * * *' # 09:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  check-latest:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install Latest SDK
-        run: pip install -U google-genai
-      - name: Run Summoner
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL_ID: ${{ vars.GEMINI_MODEL_ID }}
-        run: python check_model.py
+      - name: Validate repository and production data
+        run: |
+          node verify.cjs
+          curl --fail --silent --show-error --max-time 20 https://otoku-checker.vercel.app/data.json -o "$RUNNER_TEMP/otoku-data.json"
+          node verify.cjs "$RUNNER_TEMP/otoku-data.json"
