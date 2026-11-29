@@ -93,6 +93,38 @@ class UpdateRecoveryTests(unittest.TestCase):
                 check_model.check_model_config()
             self.assertEqual(context.__exit__.call_count, 2)
 
+    def test_overloaded_model_falls_back_to_another_flash_model(self):
+        payload = {"error": {"code": 503, "status": "UNAVAILABLE", "message": "busy"}}
+        busy = scraper.APIError(503, payload)
+        with patch.object(scraper, "MODEL_ID", "gemini-3.8-flash"), patch.object(
+            scraper, "get_client"
+        ) as client, patch.object(scraper.time, "sleep"):
+            generate = client.return_value.models.generate_content
+            generate.side_effect = [busy, busy, Mock(text="ready")]
+            self.assertEqual(scraper.generate_store_response("test"), "ready")
+            self.assertEqual(
+                [call.kwargs["model"] for call in generate.call_args_list],
+                ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.6-flash"],
+            )
+
+    def test_auth_error_does_not_retry(self):
+        denied = scraper.APIError(403, {"error": {"message": "denied"}})
+        with patch.object(scraper, "get_client") as client:
+            generate = client.return_value.models.generate_content
+            generate.side_effect = denied
+            with self.assertRaises(scraper.APIError):
+                scraper.generate_store_response("test")
+            generate.assert_called_once()
+
+    def test_smbc_links_are_restored_from_the_source_html(self):
+        items = [
+            {"name": "サイゼリヤ", "official_list_url": None},
+            {"name": "ケンタッキーフライドチキン", "official_list_url": None},
+        ]
+        scraper.attach_smbc_store_links(items, '<a href="/mem/wp/store_list/saizeriya.jsp">一覧</a>')
+        self.assertEqual(items[0]["official_list_url"], "https://www.smbc-card.com/mem/wp/store_list/saizeriya.jsp")
+        self.assertIsNone(items[1]["official_list_url"])
+
     def test_failed_generation_exits_and_keeps_existing_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "data.json"
