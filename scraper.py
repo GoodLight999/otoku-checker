@@ -1,401 +1,260 @@
-import os
+"""Generate the demo's data from the two card issuers. No API key or LLM."""
+import argparse
 import json
-import time
+import os
 import re
-import sys
+import unicodedata
 from pathlib import Path
-from urllib.parse import urljoin
-from google.genai.errors import ClientError
-import trafilatura
+from urllib.parse import urljoin, urlparse
 
-from gemini_config import configured_model, create_client
-from scrape_common import (
-    build_session,
-    decode_bytes,
-    decode_response,
-    extract_mufg_section_text,
-    headers_for,
-    is_useful_content,
-    repair_mojibake,
-)
-
-# --- Configuration ---
-MODEL_ID = configured_model()
-ROOT_DIR = Path(__file__).resolve().parent
-CACHE_DIR = ROOT_DIR / "html_cache"
-DATA_FILE = ROOT_DIR / "data.json"
-SESSION = build_session()
-_client = None
+from bs4 import BeautifulSoup
+from scrape_common import build_session, headers_for, decode_response
 
 URLS = {
     "SMBC": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
-    "MUFG": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+    "MUFG": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+}
+ALIASES = {
+    "セブンイレブン": ["セブン", "セブイレ", "7-Eleven"],
+    "マクドナルド": ["マック", "マクド", "McDonald's"],
+    "ケンタッキーフライドチキン": ["ケンタ", "KFC"],
+    "サイゼリヤ": ["サイゼ", "サイゼリア"],
+    "スターバックス": ["スタバ", "Starbucks"],
+    "吉野家": ["よしのや", "吉牛"],
+    "餃子の王将": ["ぎょうざのおうしょう", "ぎょうざ", "王将"],
+    "ローソン": ["Lawson"],
+    "松屋": ["まつや"], "松のや": ["まつのや"], "ドミー": ["Domy"],
+}
+MUFG_LOGO_NAMES = {
+    "コカコーラ自販機": "コカコーラ",
+    "ピザハットオンライン": "ピザハット",
+    "三和フードワン": "スーパー三和",
 }
 
-OFFICIAL_LINKS = {
-    "SMBC": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
-    "MUFG": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
-}
 
-BASE_DOMAINS = {
-    "SMBC": "https://www.smbc-card.com",
-    "MUFG": "https://www.cr.mufg.jp"
-}
-
-REFERRAL_URLS = {
-    "SMBC": os.environ.get("SMBC_REFERRAL_URL"),
-    "MUFG": os.environ.get("MUFG_REFERRAL_URL")
-}
-
-def get_client():
-    global _client
-    if _client:
-        return _client
-    _client = create_client()
-    return _client
-
-def load_previous_output():
-    if not DATA_FILE.exists():
-        return {}
-    try:
-        with DATA_FILE.open("r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception as e:
-        print(f"WARNING: Could not load previous data.json: {e}", flush=True)
-        return {}
-
-def extraction_failed(card_name, reason):
-    print(f"ERROR: {card_name} extraction failed: {reason}", flush=True)
-    return None
+def key(s):
+    return "".join(c for c in unicodedata.normalize("NFKC", s).casefold() if c.isalnum())
 
 
-def read_cached_html(card_name):
-    cache_path = CACHE_DIR / f"{card_name}.html"
-    if not cache_path.exists():
-        print(f"ERROR: No local cache found at {cache_path}.", flush=True)
-        return ""
-    try:
-        content = decode_bytes(cache_path.read_bytes())
-        content = repair_mojibake(content)
-        print(f"DEBUG: Local cache loaded ({len(content)} chars)", flush=True)
-        return content
-    except Exception as e:
-        print(f"ERROR: Failed to load local cache: {e}", flush=True)
-        return ""
+def text(node):
+    return re.sub(r"\s+", " ", node.get_text(" ", strip=True))
 
-def get_source_html(card_name, target_url, cache_only=False):
-    if not cache_only:
-        try:
-            resp = SESSION.get(target_url, headers=headers_for(card_name), timeout=60)
-            print(f"DEBUG: Direct fetch status={resp.status_code} for {card_name}", flush=True)
-            resp.raise_for_status()
-            raw_html = decode_response(resp)
-            cleaned = clean_html_aggressive(raw_html, card_name)
-            if is_useful_content(card_name, cleaned):
-                print(f"DEBUG: Direct fetch validated ({len(cleaned)} chars)", flush=True)
-                return raw_html, "direct"
-            print("WARNING: Direct fetch did not contain expected official content. Checking cache...", flush=True)
-        except Exception as e:
-            print(f"WARNING: Direct fetch failed ({e}). Checking cache...", flush=True)
-    else:
-        print(f"DEBUG: Cache-only source check for {card_name}", flush=True)
 
-    cached = read_cached_html(card_name)
-    if not cached:
-        return "", "missing"
+def unique(values):
+    return list(dict.fromkeys(x for x in values if x))
 
-    cleaned_cache = clean_html_aggressive(cached, card_name)
-    if is_useful_content(card_name, cleaned_cache):
-        print(f"DEBUG: Local cache validated ({len(cleaned_cache)} chars)", flush=True)
-        return cached, "cache"
 
-    return "", "invalid"
-
-def check_sources(cache_only=False):
-    ok = True
-    for card_name, url in URLS.items():
-        raw_html, source = get_source_html(card_name, url, cache_only=cache_only)
-        if not raw_html:
-            print(f"CHECK FAILED: {card_name} source unavailable ({source})", flush=True)
-            ok = False
-            continue
-        content = clean_html_aggressive(raw_html, card_name)
-        valid = is_useful_content(card_name, content)
-        print(f"CHECK {card_name}: source={source}, chars={len(content)}, valid={valid}", flush=True)
-        ok = ok and valid
-    return 0 if ok else 1
-
-def clean_json_text(text):
-    if not text: return "[]"
-    text = re.sub(r'```json\s*', '', text)
-    text = re.sub(r'```\s*', '', text)
-    match = re.search(r'\[.*\]', text, re.DOTALL)
-    if match: return match.group()
-    return text.strip()
-
-def clean_html_aggressive(html_text, card_name=""):
-    """
-    trafilatura を使ってHTMLからメインコンテンツを抽出
-    MUFGの場合はBeautifulSoupで#anc01を抽出して直接返す
-    """
-    if not html_text:
-        return ""
-    
-    # MUFGのみ、BeautifulSoupで#anc01を抽出して直接返す
-    if card_name == "MUFG":
-        try:
-            section_text = extract_mufg_section_text(html_text)
-            if section_text is not None:
-                print(f"DEBUG: MUFG #anc01 extracted via BeautifulSoup ({len(section_text)} chars)", flush=True)
-                return section_text
-        except Exception as e:
-            print(f"WARNING: MUFG CSS selector extraction failed: {e}", flush=True)
-    
-    # trafilatura でメインコンテンツを抽出（テキスト形式）
-    extracted = trafilatura.extract(
-        html_text,
-        output_format="txt",
-        include_tables=True,
-        include_links=True,
-        no_fallback=False
-    )
-    
-    if not extracted:
-        # フォールバック: 元の正規表現ベースのクリーニング
-        print("WARNING: trafilatura extraction failed, using regex fallback", flush=True)
-        blocks_to_kill = r'<(header|footer|nav|noscript|script|style|iframe|svg|aside)[^>]*>.*?</\1>'
-        html_text = re.sub(blocks_to_kill, '', html_text, flags=re.DOTALL | re.IGNORECASE)
-        html_text = re.sub(r'<((?!a\s)[a-z0-9]+)\s+[^>]*>', r'<\1>', html_text, flags=re.IGNORECASE)
-        html_text = re.sub(r'\n+', '\n', html_text)
-        html_text = re.sub(r' +', ' ', html_text)
-        return html_text[:95000].strip()
-    
-    # 文字数制限（Gemini API の制限に合わせる）
-    return extracted[:50000].strip()
-
-def generate_catchphrase(card_name, referral_text):
-    if not referral_text or len(referral_text) < 50:
+def official_link(bank, href):
+    u = urljoin(URLS[bank], href)
+    if urlparse(u).scheme != "https" or urlparse(u).netloc != urlparse(URLS[bank]).netloc:
         return None
-    print(f">>> Analyzing Referral Content for {card_name}...", flush=True)
-    prompt = f"""
-        あなたは合理的な金融アナリストです。提供された「リファラルサイトのテキスト」のみを解析してください。
-        【タスク】
-        このリンク経由でカードを発行した際の「ポイント還元額」や「限定特典」を1つ特定し、短いキャッチコピーを生成せよ。
-        【絶対ルール】
-        1. 提供されたテキストに記載のない数値を捏造することは厳禁。
-        2. あなた自身の知識は一切使わず、目の前のテキストのみを根拠とせよ。
-        【出力形式】
-        JSON: {{ "catch": "事実に基づく文言" }}
-        
-        解析対象テキスト:
-        {referral_text[:20000]}
-    """
-    try:
-        response = get_client().models.generate_content(
-            model=MODEL_ID, 
-            contents=prompt,
-            config={"response_mime_type": "application/json", "temperature": 0.0}
-        )
-        return json.loads(response.text).get("catch")
-    except:
-        return None
+    return u
 
-def fetch_and_extract(card_name, target_url):
-    print(f"\n>>> Processing Official: {card_name}", flush=True)
-    raw_html, source = get_source_html(card_name, target_url)
-    if not raw_html:
-        return extraction_failed(card_name, f"source html unavailable ({source})")
 
-    print(f"DEBUG: Extraction source for {card_name}: {source}", flush=True)
-    content = clean_html_aggressive(raw_html, card_name)
-
-    if len(content) < 100:
-        print("FATAL: Content is empty!", flush=True)
-        return extraction_failed(card_name, "cleaned content is empty")
-        
-    with open(ROOT_DIR / f"debug_input_{card_name}.html", "w", encoding="utf-8") as f:
-        f.write(content)
-        
-    prompt = f"""
-        You are an expert data analyst for Japanese credit card rewards (Poi-katsu).
-        Analyze text and extract store data properly.
-
-        【CRITICAL RULES】
-        1. **OUTPUT LANGUAGE**: All string values MUST be in **JAPANESE**.
-        
-        2. **GROUP NAME**: You MUST extract formal group name if applicable.
-           - Example: "ガスト" -> group: "すかいらーくグループ"
-           - Example: "セブン-イレブン" -> group: null
-
-        3. **ALIASES (略称)**: You MUST generate a rich list of search keywords, including slang.
-           - **KANJI TO HIRAGANA**: If store name contains Kanji, you MUST include Hiragana reading in aliases.
-           - "吉野家" -> ["よしのや", "吉牛", "よしの家"]
-           - "McDonald's" -> ["マクド", "マック", "Mac", "マクドナルド"]
-           - "Seicomart" -> ["セコマ", "セイコーマート", "せいこーまーと"]
-           - "Seven-Eleven" -> ["セブン", "セブイレ", "セブンイレブン"]
-        
-        4. **MUFG SPECIAL CAUTION (Amex)**: 
-           - **CRITICAL**: MUFG American Express rules are often NOT in text (provided only via images). 
-           - For ALL MUFG stores, you MUST append this warning to `note`: "Amexは条件が異なる可能性があるため公式サイトを確認推奨".
-           - Separate rules for Visa/Master/JCB vs Amex if text explicitly mentions it.
-
-        5. **SPECIFIC STORE URLS**:
-           - If text provides a specific URL for a store list (e.g., "サイゼリヤの対象店舗一覧はこちら", "ケンタッキー...はこちら"), EXTRACT that specific URL into `official_list_url`.
-           - **Saizeriya (SMBC)**: Must link to specific store list URL if found.
-           - **KFC (SMBC)**: Must link to specific store list URL if found.
-           - If no specific list URL is found, set `official_list_url` to null.
-           
-        6. **COMMERCIAL FACILITIES (商業施設)**:
-           - Check for footnotes or warnings about "commercial facilities" (商業施設).
-           - If text mentions that stores inside commercial facilities/stations are excluded, you MUST explicitly include "商業施設内の店舗は対象外の場合あり" in `note`.
-           - This is highly critical for SMBC related stores.
-
-        【Output JSON Schema】
-        Return a JSON ARRAY.
-        {{
-            "name": "Store Name (JAPANESE)",
-            "group": "Group Name or null (JAPANESE)",
-            "aliases": ["Array", "of", "search", "keywords (Include Hiragana)"],
-            "conditions": {{
-                "payment_method": "String (e.g., 'スマホタッチ決済のみ', '物理カードOK')",
-                "mobile_order": "String (e.g., '対象外', '公式アプリのみ対象')",
-                "delivery": "String (e.g., '対象外', '自社デリバリーは対象')",
-                "note": "String (e.g., '商業施設内は対象外など')"
-            }},
-            "official_list_url": "Specific Store List URL or null"
-        }}
-
-        Target Text (Cleaned HTML):
-        {content}
-    """
-
-    max_retries = 5
-    response_text = ""
-
-    for attempt in range(max_retries):
-        try:
-            print(f"DEBUG: Requesting Gemini... (Attempt {attempt+1})", flush=True)
-            
-            response = get_client().models.generate_content(
-                model=MODEL_ID, 
-                contents=prompt,
-                config={
-                    "response_mime_type": "application/json",
-                    "temperature": 0.0,
-                    "safety_settings": [
-                        {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
-                        {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
-                        {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE"},
-                        {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
-                    ]
-                }
-            )
-            response_text = response.text
-            break 
-
-        except ClientError as e:
-            if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                print(f"WARNING: Rate Limit (429). Sleeping 20s...", flush=True)
-                time.sleep(20)
-                continue
-            else:
-                print(f"CRITICAL API ERROR: {e}", flush=True)
-                return extraction_failed(card_name, "Gemini API client error")
-        except Exception as e:
-            print(f"WARNING: Network/Timeout Error ({e}).", flush=True)
-            if attempt < max_retries - 1:
-                print("Retrying in 20s...", flush=True)
-                time.sleep(20)
-                continue
-            else:
-                return extraction_failed(card_name, "Gemini request failed after retries")
-    
-    try:
-        with open(ROOT_DIR / f"debug_response_{card_name}.txt", "w", encoding="utf-8") as f:
-            f.write(response_text if response_text else "EMPTY_RESPONSE")
-    except:
-        pass
-
-    try:
-        cleaned_json = clean_json_text(response_text)
-        data = json.loads(cleaned_json)
-        if not isinstance(data, list) or not data or not all(
-            isinstance(item, dict) and isinstance(item.get("name"), str) and item["name"].strip()
-            for item in data
-        ):
-            return extraction_failed(card_name, "Gemini response did not contain store items")
-        print(f"SUCCESS: Extracted {len(data)} items for {card_name}", flush=True)
-        return data
-    except Exception as e:
-        print(f"JSON PARSE ERROR: {e}", flush=True)
-        with open(ROOT_DIR / f"debug_error_{card_name}.txt", "w", encoding="utf-8") as f:
-            f.write(str(e) + "\n\n" + response_text)
-        return extraction_failed(card_name, "Gemini response was not valid JSON")
-
-def main():
-    print(f"--- INITIALIZING DEBUG SCRAPER (MODEL: {MODEL_ID}) ---", flush=True)
-
-    final_stores_list = []
-    failed_cards = []
-    previous_output = load_previous_output()
-    meta_data = dict(previous_output.get("meta", {}))
-
-    for i, (card, url) in enumerate(URLS.items()):
-        items = fetch_and_extract(card, url)
-        if not items:
-            failed_cards.append(card)
-            continue
-        base_domain = BASE_DOMAINS.get(card, "")
-        for item in items:
-            item["card_type"] = card
-            item["source_url"] = OFFICIAL_LINKS[card]
-            raw_url = item.get("official_list_url")
-            if raw_url and not raw_url.startswith("http"):
-                item["official_list_url"] = urljoin(base_domain, raw_url)
-                print(f"DEBUG: Fixed URL -> {item['official_list_url']}", flush=True)
-        final_stores_list.extend(items)
-
-        ref_url = REFERRAL_URLS.get(card)
-
-        if ref_url and ref_url != "#":
-            meta_data[f"{card.lower()}_url"] = ref_url
-
-            try:
-                ref_resp = SESSION.get(ref_url, headers=headers_for(card), timeout=30)
-                ref_resp.raise_for_status()
-                ref_text = clean_html_aggressive(decode_response(ref_resp))
-                catch = generate_catchphrase(card, ref_text)
-                if catch:
-                    meta_data[f"{card.lower()}_catch"] = catch
-            except Exception as e:
-                print(f"REF SCRAPE ERROR ({card}): {e}")
-        else:
-            meta_data[f"{card.lower()}_url"] = OFFICIAL_LINKS[card]
-
-        if i < len(URLS) - 1:
-            time.sleep(2)
-
-    if failed_cards:
-        print(f"ERROR: No data published; extraction failed for {', '.join(failed_cards)}.", flush=True)
-        sys.exit(1)
-
-    final_output = {
-        "meta": meta_data,
-        "stores": final_stores_list
+def row(bank, name):
+    return {
+        "name": name, "card_type": bank, "source_url": URLS[bank],
+        "group": None, "aliases": list(ALIASES.get(key(name), [])),
+        "conditions": {}, "official_list_url": None,
     }
 
-    print(f"\n>>> Total items collected: {len(final_stores_list)}", flush=True)
 
-    try:
-        with DATA_FILE.open("w", encoding="utf-8") as f:
-            json.dump(final_output, f, ensure_ascii=False, indent=2)
-        print(f"SUCCESS: 'data.json' created with stores and referral-based meta.", flush=True)
-    except Exception as e:
-        print(f"FATAL ERROR: Could not write data.json: {e}", flush=True)
-        sys.exit(1)
+def parse_smbc(html):
+    s = BeautifulSoup(html, "html.parser")
+    sections = [
+        h.parent for h in s.select("h4.cmp-accordion__header")
+        if text(h) == "対象店舗一覧" and h.parent.select_one("p.shop-note")
+    ]
+    if len(sections) != 2:
+        raise ValueError("SMBC: expected exactly two store sections")
+    rows = {}
+    has_channel = set()
+    for section in sections:
+        header = text(section)
+        if "店頭でのご利用" in header:
+            channel = "payment_method"
+        elif "一部モバイルオーダー未対応店舗" in header:
+            channel = "mobile_order"
+        else:
+            raise ValueError("SMBC: unrecognized store section")
+        if channel in has_channel:
+            raise ValueError("SMBC: duplicated store section")
+        has_channel.add(channel)
+        notes = {}
+        for p in section.select("p"):
+            if m := re.match(r"^([0-9]+)\s+(.+)$", text(p)):
+                notes[int(m[1])] = m[2]
+        for entry in text(section.select_one("p.shop-note")).split("●")[1:]:
+            m = re.fullmatch(r"\s*(.*?)(?:[（(]※([0-9・、,]+)[）)])?\s*", entry)
+            if not m or not m[1]:
+                raise ValueError("SMBC: malformed listing")
+            names = [m[1]]
+            refs = [int(x) for x in re.findall(r"\d+", m[2] or "")]
+            for ref in refs:
+                if ref not in notes:
+                    raise ValueError("SMBC: missing numbered note")
+            group = None
+            if m[1] == "その他すかいらーくグループ飲食店":
+                group = "すかいらーくグループ"
+                names = re.split("、", notes[refs[0]].split("も対象です。")[0])
+            for name in names:
+                item = rows.setdefault(key(name), row("SMBC", name))
+                if group:
+                    item["group"] = group
+                common = notes.get(1, "")
+                special = [notes[i] for i in refs if i != 1 and not group]
+                if channel == "payment_method":
+                    item["conditions"][channel] = "店頭ではスマートフォンのタッチ決済が対象。"
+                    item["conditions"]["note"] = " ".join(unique([common, *special]))
+                    for note in special:
+                        if "も対象です。" in note:
+                            item["aliases"].extend(note.split("も対象です。")[0].split("、"))
+                else:
+                    item["conditions"][channel] = " ".join(unique(special)) if special else "公式のモバイルオーダー対象店舗一覧に掲載。"
+                    if not item["conditions"].get("payment_method"):
+                        item["conditions"]["payment_method"] = "店頭の対象店舗一覧には掲載なし。"
+                    if any("配達サービスも対象" in v for v in special):
+                        item["conditions"]["delivery"] = next(v for v in special if "配達サービスも対象" in v)
+        for a in section.select("a[href]"):
+            m = re.match(r"^(.+)の対象店舗一覧はこちら$", text(a))
+            if m and key(m[1]) in rows:
+                rows[key(m[1])]["official_list_url"] = official_link("SMBC", a["href"])
+    notices = [text(p) for p in s.select("p") if "「ミニストップ」は当サービスの対象となりません。" in text(p)]
+    if notices and key("ミニストップ") in rows:
+        r = rows[key("ミニストップ")]["conditions"]
+        r["note"] = " ".join(unique([r.get("note"), notices[0]]))
+    for item in rows.values():
+        item["aliases"] = unique(item["aliases"])
+    if len(rows) < 25 or sum(bool(row["official_list_url"]) for row in rows.values()) < 2:
+        raise ValueError("SMBC: unexpected listing size or missing store links")
+    return list(rows.values())
+
+
+def parse_mufg(html):
+    s = BeautifulSoup(html, "html.parser").select_one("#anc01")
+    if s is None:
+        raise ValueError("MUFG: missing #anc01")
+    logos = []
+    category = r"(?:コンビニ|自販機|カフェ・飲食店|ライフスタイル|スーパー)"
+    for i in s.select("#apuriLinkParticipatingStores img"):
+        alt = i.get("alt", "")
+        if " ロゴ" not in alt:
+            continue
+        names = set()
+        tail = alt.split("対象店舗によっては")[0]
+        for m in re.finditer(r"\s*(.*?)\s+ロゴ(?:※[0-9]+)?", tail):
+            name = re.sub(r"^"+category+r"\s+", "", m[1].strip())
+            names.add(key(name))
+        if names and names not in logos:
+            logos.append(names)
+    if len(logos) != 2:
+        raise ValueError("MUFG: missing or ambiguous brand tabs")
+    std, amex = sorted(logos, key=len, reverse=True)
+    if len(std) < 25 or len(amex) < 10 or not amex < std:
+        raise ValueError("MUFG: unexpected brand lists")
+    rows = {}
+    net_conditions = []
+    common = next((text(h.parent) for h in s.select("h3") if text(h) == "対象のご利用方法"), "")
+    if not common:
+        raise ValueError("MUFG: missing general payment conditions")
+    common = common.removeprefix("対象のご利用方法 ").strip()
+    for section in s.select(".acdContent"):
+        heads = section.select(":scope > ul.listType05")
+        if not heads:
+            continue
+        intro = [text(u) for u in heads[0].find_previous_siblings("ul", class_="listType02")]
+        for ul in heads:
+            heading = text(ul)
+            if not heading.startswith("●"):
+                raise ValueError("MUFG: malformed listing")
+            title = heading.removeprefix("●").strip()
+            notes, links = list(intro), []
+            for sib in ul.find_next_siblings():
+                if "listType05" in sib.get("class", []):
+                    break
+                if "listType01" in sib.get("class", []):
+                    notes.extend(text(li) for li in sib.select("li"))
+                    links.extend(official_link("MUFG", a["href"]) for a in sib.select("a[href]"))
+            if title.startswith("松弁ネット"):
+                net_conditions = notes
+                continue
+            if title.startswith("松屋・松のや・マイカリー食堂"):
+                names = ["松屋", "松のや", "マイカリー食堂"]
+            else:
+                names = [title]
+            for name in names:
+                item = row("MUFG", name)
+                k = key(name)
+                logo = MUFG_LOGO_NAMES.get(k, k)
+                if logo not in std:
+                    raise ValueError(f"MUFG: {name} not in Mastercard/Visa/JCB tab")
+                item["conditions"]["payment_method"] = "Mastercard／Visa／JCB対象。"
+                brand = "Amexの一覧にも掲載。" if logo in amex else "Amexの対象店舗一覧には掲載なし。"
+                item["conditions"]["note"] = " ".join(unique([brand, *notes]))
+                item["official_list_url"] = next((x for x in links if x), None)
+                for note in notes:
+                    if re.search(r"(も対象|各店が対象)", note):
+                        item["aliases"].extend(re.findall(r"「([^」]+)」", note))
+                item["aliases"] = unique(item["aliases"])
+                rows[k] = item
+    for name in ("松屋", "松のや", "マイカリー食堂"):
+        if not net_conditions or key(name) not in rows:
+            raise ValueError("MUFG: missing Matsuya channel conditions")
+        rows[key(name)]["conditions"]["mobile_order"] = " ".join(net_conditions)
+    if len(rows) < 25:
+        raise ValueError("MUFG: unexpected listing size")
+    return list(rows.values()), common
+
+
+def generate(smbc, mufg, previous=None):
+    smbc_rows = parse_smbc(smbc)
+    mufg_rows, mufg_general = parse_mufg(mufg)
+    previous = previous or {}
+    for bank, rows in (("SMBC", smbc_rows), ("MUFG", mufg_rows)):
+        old_count = sum(item.get("card_type") == bank for item in previous.get("stores", []))
+        if old_count and len(rows) * 100 < old_count * 85:
+            raise ValueError(f"{bank}: unexpected count drop {old_count} -> {len(rows)}")
+    meta = {"mufg_general": mufg_general}
+    for bank, label in (("SMBC", "三井住友カード"), ("MUFG", "三菱UFJカード")):
+        k = bank.lower()
+        url = os.environ.get(f"{bank}_REFERRAL_URL") or previous.get("meta", {}).get(f"{k}_url")
+        if url and (urlparse(url).scheme != "https" or not urlparse(url).hostname):
+            raise ValueError(f"{bank}: invalid referral URL")
+        meta[f"{k}_url"] = url or URLS[bank]
+        meta[f"{k}_catch"] = f"{label}の発行・特典を見る" if url and url != URLS[bank] else f"{label}の公式条件"
+    return {"meta": meta, "stores": smbc_rows + mufg_rows}
+
+
+def get_sources(smbc_path=None, mufg_path=None):
+    with build_session() as session:
+        sources = []
+        for bank, path in (("SMBC", smbc_path), ("MUFG", mufg_path)):
+            if path:
+                sources.append(path.read_bytes())
+                continue
+            resp = session.get(URLS[bank], timeout=25, headers=headers_for(bank))
+            resp.raise_for_status()
+            sources.append(decode_response(resp))
+            print(f"{bank}: official HTML fetched ({len(resp.content)} bytes)", flush=True)
+        return sources
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--smbc", type=Path)
+    p.add_argument("--mufg", type=Path)
+    p.add_argument("--output", type=Path, default=Path(__file__).with_name("data.json"))
+    p.add_argument("--check-sources", action="store_true")
+    args = p.parse_args()
+    previous = json.loads(args.output.read_text(encoding="utf-8")) if args.output.is_file() else {}
+    data = generate(*get_sources(args.smbc, args.mufg), previous)
+    if not args.check_sources:
+        dest = args.output.with_suffix(".tmp")
+        dest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        dest.replace(args.output)
+    counts = [sum(item["card_type"] == bank for item in data["stores"]) for bank in URLS]
+    print(f"Validated SMBC {counts[0]} / MUFG {counts[1]}", flush=True)
 
 
 if __name__ == "__main__":
-    if "--check-sources" in sys.argv:
-        sys.exit(check_sources(cache_only="--cache-only" in sys.argv))
     main()

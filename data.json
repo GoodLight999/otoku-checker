@@ -1,1238 +1,905 @@
 {
   "meta": {
+    "mufg_general": "下記いずれかのご利用方法でのお支払いが本サービスの対象となります。 ①クレジットカードでのご利用 ② タッチ決済 （カード現物による非接触型カード決済）でのご利用 ③ Apple Pay （QUICPay<クイックペイ>でのお支払いのみ対象）でのご利用 Apple Pay によるMastercardタッチ決済は対象外となります。 アカチャンホンポでのQUICPayご利用分は対象外となります。",
     "smbc_url": "https://pc.moppy.jp/entry/invite.php?invite=Gupre100&s_id=149052",
-    "smbc_catch": "カード発行なら10,000P以上の高額ポイントが獲得できるものも！",
+    "smbc_catch": "三井住友カードの発行・特典を見る",
     "mufg_url": "https://pc.moppy.jp/entry/invite.php?invite=Gupre100&s_id=159811",
-    "mufg_catch": "新規口座開設とカード発行でモッピーポイント12,000P（12,000円相当）獲得！"
+    "mufg_catch": "三菱UFJカードの発行・特典を見る"
   },
   "stores": [
     {
+      "name": "セイコーマート",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [
+        "タイエー",
+        "ハマナスクラブ",
+        "ハセガワストア"
+      ],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。 タイエー、ハマナスクラブ、ハセガワストアも対象です。"
+      },
+      "official_list_url": null
+    },
+    {
       "name": "セブン-イレブン",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
       "group": null,
       "aliases": [
         "セブン",
         "セブイレ",
-        "セブンイレブン",
-        "せぶんいれぶん",
         "7-Eleven"
       ],
       "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。2027年2月1日よりたばこ購入分は特典付与対象外。"
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
-    },
-    {
-      "name": "ローソン",
-      "group": "ローソングループ",
-      "aliases": [
-        "ローソン",
-        "ろーそん",
-        "ナチュラルローソン",
-        "ローソンストア100",
-        "ローソンスリーエフ",
-        "Lawson"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。ナチュラルローソン、ローソンストア100、ローソンスリーエフも対象。2027年2月1日よりたばこ購入分は特典付与対象外。"
-      },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
-    },
-    {
-      "name": "セイコーマート",
-      "group": "セコマグループ",
-      "aliases": [
-        "セコマ",
-        "セイコーマート",
-        "せいこーまーと",
-        "タイエー",
-        "ハマナスクラブ",
-        "ハセガワストア",
-        "Seicomart"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。タイエー、ハマナスクラブ、ハセガワストアも対象。2027年2月1日よりたばこおよび電子たばこデバイス購入分は特典付与対象外。"
-      },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": null
     },
     {
       "name": "ポプラ",
-      "group": "ポプラグループ",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
       "aliases": [
-        "ポプラ",
-        "ぽぷら",
-        "生活彩家",
-        "せいかつさいか",
-        "Poplar"
+        "生活彩家"
       ],
       "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。生活彩家も対象。2027年2月1日よりたばこ購入分は特典付与対象外。"
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。 生活彩家も対象です。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": null
     },
     {
       "name": "ミニストップ",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。 2027年2月1日（月）ご利用分より、 「ミニストップ」は当サービスの対象となりません。"
+      },
+      "official_list_url": null
+    },
+    {
+      "name": "ローソン",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
       "group": null,
       "aliases": [
-        "ミニストップ",
-        "みにとっぷ",
-        "Ministop"
+        "Lawson",
+        "ナチュラルローソン",
+        "ローソンストア100",
+        "ローソンスリーエフ"
       ],
       "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。2027年2月1日ご利用分より特典付与終了（対象外）。"
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。 ナチュラルローソン、ローソンストア100、ローソンスリーエフも対象です。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": null
     },
     {
       "name": "マクドナルド",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
       "group": null,
       "aliases": [
         "マック",
         "マクド",
-        "まくどなるど",
-        "Mac",
         "McDonald's"
       ],
       "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "公式アプリ・モバイルオーダー対象",
-        "delivery": "対象外（他社デリバリー等は対象外）",
-        "note": "商業施設内の店舗は対象外の場合あり。"
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。",
+        "mobile_order": "公式のモバイルオーダー対象店舗一覧に掲載。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": null
     },
     {
       "name": "モスバーガー",
-      "group": "モスフードサービス",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
       "aliases": [
-        "モス",
-        "もすばーがー",
-        "モスバーガー＆カフェ",
-        "Mos Burger"
+        "モスバーガー＆カフェ"
       ],
       "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "公式モバイルオーダー対象",
-        "delivery": "自社配達サービスのみ対象（他社サービス経由は対象外）",
-        "note": "商業施設内の店舗は対象外の場合あり。モスバーガー＆カフェも対象。"
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。 モスバーガー＆カフェも対象です。",
+        "mobile_order": "モスバーガー＆カフェも対象です。 モスバーガーとケンタッキーフライドチキンは、配達サービスも対象となりますが、他社サービスを経由した配達サービスは対象となりません。",
+        "delivery": "モスバーガーとケンタッキーフライドチキンは、配達サービスも対象となりますが、他社サービスを経由した配達サービスは対象となりません。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": null
     },
     {
       "name": "ケンタッキーフライドチキン",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
       "group": null,
       "aliases": [
-        "ケンタッキー",
         "ケンタ",
-        "KFC",
-        "けんたっきー",
-        "けんたっきーふらいどちきん"
+        "KFC"
       ],
       "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "公式ネットオーダー対象",
-        "delivery": "自社配達サービスのみ対象（他社サービス経由は対象外）",
-        "note": "商業施設内の店舗は対象外の場合あり。"
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。",
+        "mobile_order": "モスバーガーとケンタッキーフライドチキンは、配達サービスも対象となりますが、他社サービスを経由した配達サービスは対象となりません。",
+        "delivery": "モスバーガーとケンタッキーフライドチキンは、配達サービスも対象となりますが、他社サービスを経由した配達サービスは対象となりません。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": "https://www.smbc-card.com/mem/wp/store_list/kfc.jsp"
     },
     {
       "name": "吉野家",
-      "group": "吉野家ホールディングス",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
       "aliases": [
         "よしのや",
-        "吉牛",
-        "よしぎゅう",
-        "よしの家",
-        "Yoshinoya"
+        "吉牛"
       ],
       "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "テイクアウト事前予約・事前決済対象",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。",
+        "mobile_order": "公式のモバイルオーダー対象店舗一覧に掲載。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": null
     },
     {
       "name": "フレッシュネスバーガー",
-      "group": null,
-      "aliases": [
-        "フレッシュネス",
-        "ふれっしゅねすばーがー",
-        "Freshness Burger"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "サイゼリヤ",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
       "group": null,
       "aliases": [
         "サイゼ",
-        "さいぜりや",
-        "Saizeriya"
+        "サイゼリア"
       ],
       "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": "https://www.smbc-card.com/mem/wp/store_list/saizeriya.jsp"
     },
     {
       "name": "ガスト",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "がすと",
-        "Gust"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "バーミヤン",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "ばーみやん",
-        "Bamiyan"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "しゃぶ葉",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "しゃぶよう",
-        "しゃぶは",
-        "Shabuyo"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ジョナサン",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "じょなさん",
-        "Jonathan's"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "夢庵",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "ゆめあん",
-        "Yumean"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ステーキガスト",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "すてーきがすと"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "から好し",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "からよし"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "むさしの森珈琲",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "むさしのもりこーひー",
-        "むさしの森コーヒー"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "藍屋",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "あいや"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "グラッチェガーデンズ",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "ぐらっちぇがーでんず",
-        "グラッチェ"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "魚屋路",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "ととやみち"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "chawan",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "ちゃわん",
-        "チャワン"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "La Ohana",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "らおはな",
-        "ラオハナ"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "とんから亭",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "とんからてい"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ゆめあん食堂",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "ゆめあんしょくどう"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "桃菜",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "とうさい"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "八郎そば",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "はちろうそば"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "三〇三",
-      "group": "すかいらーくグループ",
-      "aliases": [
-        "さんまるさん",
-        "303"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": "すかいらーくグループ",
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "すき家",
-      "group": "ゼンショーグループ",
-      "aliases": [
-        "すきや",
-        "Sukiya"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "公式アプリ・モバイルオーダー対象",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。",
+        "mobile_order": "公式のモバイルオーダー対象店舗一覧に掲載。"
+      },
+      "official_list_url": null
     },
     {
       "name": "はま寿司",
-      "group": "ゼンショーグループ",
-      "aliases": [
-        "はまずし",
-        "Hama-sushi"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ココス",
-      "group": "ゼンショーグループ",
-      "aliases": [
-        "ここす",
-        "COCO'S"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ドトールコーヒーショップ",
-      "group": "ドトール・日レスホールディングス",
-      "aliases": [
-        "ドトール",
-        "どとーる",
-        "どとーるこーひー",
-        "Doutor"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "エクセルシオール カフェ",
-      "group": "ドトール・日レスホールディングス",
-      "aliases": [
-        "エクセルシオール",
-        "えくせるしおーる",
-        "Excelsior Caffe"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "かっぱ寿司",
-      "group": "コロワイドグループ",
-      "aliases": [
-        "かっぱずし",
-        "カッパ寿司",
-        "Kappa Sushi"
-      ],
-      "conditions": {
-        "payment_method": "スマホのタッチ決済のみ（カード現物・iD・磁気・差し込みは対象外）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。"
-      },
-      "official_list_url": null,
       "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
+        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
+      },
+      "official_list_url": null
     },
     {
       "name": "スターバックス",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
       "group": null,
       "aliases": [
         "スタバ",
-        "すたーばっくす",
-        "すたば",
         "Starbucks"
       ],
       "conditions": {
-        "payment_method": "店頭決済は対象外（モバイルオーダーのApple Pay決済のみ対象）",
-        "mobile_order": "Apple Pay決済のみ対象",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。店頭でのスマホタッチ決済はポイント加算対象外。"
+        "mobile_order": "Apple Payでの決済のみ対象です。",
+        "payment_method": "店頭の対象店舗一覧には掲載なし。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": null
     },
     {
       "name": "餃子の王将",
+      "card_type": "SMBC",
+      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
       "group": null,
       "aliases": [
         "ぎょうざのおうしょう",
-        "王将",
-        "おうしょう",
-        "京都王将"
+        "ぎょうざ",
+        "王将"
       ],
       "conditions": {
-        "payment_method": "店頭決済は対象外（モバイルオーダーのみ対象）",
-        "mobile_order": "テイクアウトネット予約事前決済のみ対象（店内モバイルオーダーは対象外）",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。店内飲食や店頭レジでのスマホタッチ決済は対象外。"
+        "mobile_order": "餃子の王将は、テイクアウトネット予約事前決済が対象です。店内モバイルオーダーは対象となりません。",
+        "payment_method": "店頭の対象店舗一覧には掲載なし。"
       },
-      "official_list_url": null,
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp"
+      "official_list_url": null
     },
     {
       "name": "セブン‐イレブン",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
       "group": null,
       "aliases": [
-        "せぶんいれぶん",
-        "セブンイレブン",
         "セブン",
         "セブイレ",
         "7-Eleven"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外（スマホレジ対象外）",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。セブン自販機・オンラインショッピングは対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 複合商業施設内にある店舗など、一部対象外となる場合がございます。 オンラインショッピング、デリバリーサービスなどのご利用は対象外となります。 セブン自販機のご利用は対象外となります。 スマホレジのご利用は対象外となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "ローソン",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
       "group": null,
       "aliases": [
-        "ろーそん",
+        "Lawson",
         "ナチュラルローソン",
-        "なちゅらるろーそん",
-        "ローソンストア100",
-        "ろーそんすとあひゃく",
-        "LAWSON"
+        "ローソンストア100"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外（スマホレジ対象外）",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。ナチュラルローソン・ローソンストア100も対象。駅・ビル内店舗、ガソリンスタンド併設店舗、オンラインショッピングは対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 「ナチュラルローソン」・「ローソンストア100」も対象となります。 複合商業施設内にある店舗、駅などビル内の店舗、ガソリンスタンド併設店舗など、一部対象外となる場合がございます。 オンラインショッピング、デリバリーサービスなどのご利用は対象外となります。 スマホレジのご利用は対象外となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "コカ・コーラ自販機",
-      "group": "日本コカ・コーラ",
-      "aliases": [
-        "こかこーらじはんき",
-        "コカコーラ自販機",
-        "Coke ON",
-        "コークオン",
-        "こーくおん",
-        "自販機",
-        "じはんき"
-      ],
-      "conditions": {
-        "payment_method": "自販機上のタッチ決済（クレジットカード/QUICPay）、Coke ON Pay、Coke ON Pass",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "Coke ONアプリでのApple Pay利用分は対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 自販機上のタッチ決済（クレジットカードタッチ決済／QUICPay<クイックペイ>）でのご利用分が対象になります。 Coke ON Pay、Coke ON Passご利用分（Coke ON ® アプリにて対象カードを登録しての決済利用）も対象となります（Apple Pay利用分は対象外です）。"
+      },
+      "official_list_url": null
     },
     {
       "name": "上島珈琲店",
-      "group": "UCCグループ",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
       "aliases": [
-        "うえしまこーひーてん",
-        "上島珈琲",
-        "うえしまこーひー",
-        "UCC Cafe Plaza",
-        "UCCカフェプラザ",
-        "ゆーしーしーかふぇぷらざ"
+        "上島珈琲店",
+        "UCC Cafe Plaza"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。UCC Cafe Plazaも対象。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 「上島珈琲店」・「UCC Cafe Plaza」各店が対象となります。 複合商業施設内にある店舗など、一部対象外となる場合がございます。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "カフェ・ド・クリエ",
-      "group": "C-United",
-      "aliases": [
-        "かふぇどくりえ",
-        "カフェドクリエ",
-        "クリエ",
-        "くりえ",
-        "CAFE de CRIE"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。モバイルオーダー、クリエカードチャージは対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 複合商業施設内にある店舗など、一部対象外となる場合がございます。 モバイルオーダー、クリエカードチャージは対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "スターバックス",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
       "group": null,
       "aliases": [
-        "すたーばっくす",
         "スタバ",
-        "すたば",
         "Starbucks"
       ],
       "conditions": {
-        "payment_method": "スターバックス カードへのオンライン入金のみ",
-        "mobile_order": "オンライン入金分のみ間接的に対象",
-        "delivery": "対象外",
-        "note": "スターバックス カードへのオンライン入金のみ対象。店頭での入金・決済、Apple Pay利用分は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 スターバックス カードへのオンライン入金のみ対象です。 Apple Pay や店頭でのご入金、ご利用は対象外となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "くら寿司",
-      "group": null,
-      "aliases": [
-        "くらずし",
-        "くら",
-        "無添くら寿司",
-        "むてんくらずし"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外（スマホでお持ち帰り、どこでもくら寿司等オンライン事前決済は対象外）",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり（ららぽーとTOKYO-BAY店など）。通販等のオンライン事前決済は対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 複合商業施設内にある店舗（ららぽーとTOKYO-BAY店）など、一部対象外となる場合がございます。 スマホでお持ち帰り、どこでもくら寿司、通販などのオンライン事前決済は対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "スシロー",
-      "group": "FOOD & LIFE COMPANIES",
-      "aliases": [
-        "すしろー",
-        "あきんどスシロー",
-        "あきんどすしろー"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。オンライン決済、「京樽スシロー」「スシローToGo」は対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 複合商業施設内にある店舗など、一部対象外となる場合がございます。 オンライン決済は対象外となります。 「京樽スシロー」・「スシローToGo」でのご利用は対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ピザハットオンライン",
-      "group": "日本ピザハット",
-      "aliases": [
-        "ぴざはっと",
-        "ピザハット",
-        "Pizza Hut"
-      ],
-      "conditions": {
-        "payment_method": "公式サイトおよび公式アプリでのオンライン注文時のクレジットカード決済のみ",
-        "mobile_order": "公式アプリ・公式サイト注文のみ対象",
-        "delivery": "自社オンラインデリバリー決済のみ対象",
-        "note": "公式サイト・公式アプリでのオンライン注文のみ対象（店頭決済は対象外）。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 ピザハット公式サイトおよび公式アプリでのオンライン注文時のクレジットカード決済が対象となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "松屋",
-      "group": "松屋フーズ",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
       "aliases": [
-        "まつや",
-        "松屋フーズ",
-        "まつやふーず"
+        "まつや"
       ],
       "conditions": {
-        "payment_method": "店舗券売機・セルフレジでのクレジットカード決済・Apple Pay(QUICPay)、またはネット注文決済",
-        "mobile_order": "松屋モバイルオーダー・松弁ネットでのクレジットカード決済対象",
-        "delivery": "松弁デリバリーでのクレジットカード決済対象",
-        "note": "高速道路等のSA・PA内店舗、松屋公式オンラインショップは対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 店舗券売機・セルフレジでのクレジットカード決済およびApple Pay（QUICPay）ご利用分が対象となります。 高速道路等のSA・PA内にある店舗など一部対象外となる店舗がございます。",
+        "mobile_order": "松弁ネット、松屋モバイルオーダー、松弁デリバリーでのクレジットカード決済ご利用分が対象となります。 松弁ネット、松屋モバイルオーダー、松弁デリバリーでご利用可能な松屋フーズのブランド全てが本サービスの対象となります。 松屋公式オンラインショップでのご利用は対象外となります。 新ブランドや新店舗オープン時は順次ポイント優遇の対象に追加しますので、ポイント加算の対象とならない期間がございます。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "松のや",
-      "group": "松屋フーズ",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
       "aliases": [
-        "まつのや",
-        "松乃家",
-        "まつのいえ"
+        "まつのや"
       ],
       "conditions": {
-        "payment_method": "店舗券売機・セルフレジでのクレジットカード決済・Apple Pay(QUICPay)、またはネット注文決済",
-        "mobile_order": "松屋モバイルオーダー・松弁ネットでのクレジットカード決済対象",
-        "delivery": "松弁デリバリーでのクレジットカード決済対象",
-        "note": "高速道路等のSA・PA内店舗は対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 店舗券売機・セルフレジでのクレジットカード決済およびApple Pay（QUICPay）ご利用分が対象となります。 高速道路等のSA・PA内にある店舗など一部対象外となる店舗がございます。",
+        "mobile_order": "松弁ネット、松屋モバイルオーダー、松弁デリバリーでのクレジットカード決済ご利用分が対象となります。 松弁ネット、松屋モバイルオーダー、松弁デリバリーでご利用可能な松屋フーズのブランド全てが本サービスの対象となります。 松屋公式オンラインショップでのご利用は対象外となります。 新ブランドや新店舗オープン時は順次ポイント優遇の対象に追加しますので、ポイント加算の対象とならない期間がございます。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "マイカリー食堂",
-      "group": "松屋フーズ",
-      "aliases": [
-        "まいかりーしょくどう",
-        "マイカリー",
-        "まいかりー"
-      ],
-      "conditions": {
-        "payment_method": "店舗券売機・セルフレジでのクレジットカード決済・Apple Pay(QUICPay)、またはネット注文決済",
-        "mobile_order": "松屋モバイルオーダー・松弁ネットでのクレジットカード決済対象",
-        "delivery": "松弁デリバリーでのクレジットカード決済対象",
-        "note": "高速道路等のSA・PA内店舗は対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 店舗券売機・セルフレジでのクレジットカード決済およびApple Pay（QUICPay）ご利用分が対象となります。 高速道路等のSA・PA内にある店舗など一部対象外となる店舗がございます。",
+        "mobile_order": "松弁ネット、松屋モバイルオーダー、松弁デリバリーでのクレジットカード決済ご利用分が対象となります。 松弁ネット、松屋モバイルオーダー、松弁デリバリーでご利用可能な松屋フーズのブランド全てが本サービスの対象となります。 松屋公式オンラインショップでのご利用は対象外となります。 新ブランドや新店舗オープン時は順次ポイント優遇の対象に追加しますので、ポイント加算の対象とならない期間がございます。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ゼッテリア",
-      "group": "ゼンショーホールディングス",
-      "aliases": [
-        "ぜってりあ",
-        "ZETTERIA"
-      ],
-      "conditions": {
-        "payment_method": "店頭でのクレジットカード決済・カード現物タッチ決済・Apple Pay(QUICPay)、公式アプリ決済",
-        "mobile_order": "公式アプリでのモバイルオーダークレジット決済対象",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 店頭決済および公式アプリでのモバイルオーダーのクレジット決済が対象となります。 複合商業施設内にある店舗など、一部対象外となる場合がございます。"
+      },
+      "official_list_url": null
     },
     {
       "name": "アカチャンホンポ",
-      "group": "セブン&アイ・ホールディングス",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
       "aliases": [
-        "あかちゃんほんぽ",
-        "赤ちゃん本舗",
-        "あかちゃん本舗"
+        "アカチャンホンポ Online Shop"
       ],
       "conditions": {
-        "payment_method": "店頭でのクレジットカード決済・タッチ決済（Mastercard/Visa/JCBのみ）、Online Shopでのクレジットカード決済",
-        "mobile_order": "Online Shop対象",
-        "delivery": "対象外",
-        "note": "商業施設内の店舗は対象外の場合あり。店頭決済はMastercard/JCB/Visaのみ対象。QUICPayおよび店頭でのAmexは対象外。フランチャイズ店舗は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 「アカチャンホンポ Online Shop」も対象となります。 アカチャンホンポ店頭でのご利用は、Mastercard ® 、JCB,Visaのみポイント優遇の対象です。 QUICPayご利用分は、対象外となります。 複合商業施設内にある店舗やフランチャイズ店舗など、一部対象外となる場合がございます。 対象店舗は こちら をご確認ください。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "カーブス",
-      "group": "カーブスホールディングス",
-      "aliases": [
-        "かーぶす",
-        "Curves"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済（入会金・月会費）",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "入会金および月会費のご利用のみ対象。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 入会金、月会費のご利用が対象です。"
+      },
+      "official_list_url": null
     },
     {
       "name": "アオキスーパー",
-      "group": null,
-      "aliases": [
-        "あおきすーぱー"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外（クイックコマース・インターネット対象外）",
-        "delivery": "対象外",
-        "note": "食品スーパー以外、ショッピングセンターアズパーク内専門店・花いちばアズガーデン、レジが違う売り場は対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 ショッピングセンターアズパーク内の専門店・花いちばアズガーデンのご利用は対象外となります。 お買い上げのレジが違う売り場でのご利用は対象外となります。 クイックコマース、インターネットのご利用は対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "フードストアあおき",
-      "group": "あおき",
-      "aliases": [
-        "ふーどすとああおき"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外（ネットスーパー対象外）",
-        "note": "食品スーパー以外のご利用、ネットスーパーは対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 ネットスーパーのご利用は対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "オーケー",
-      "group": null,
-      "aliases": [
-        "おーけー",
-        "オーケーストア",
-        "おーけーすとあ",
-        "OKストア"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外（ネットスーパー対象外）",
-        "note": "食品スーパー以外のご利用、ネットスーパーは対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 ネットスーパーのご利用は対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "オオゼキ",
-      "group": null,
-      "aliases": [
-        "おおぜき"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外（ネットスーパー対象外）",
-        "note": "食品スーパー以外のご利用、オンラインストア、ネットスーパーは対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 オンラインストア、ネットスーパーは対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "サンリブ",
-      "group": "サンリブグループ",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
       "aliases": [
-        "さんりぶ",
+        "サンリブ",
         "マルショク",
-        "まるしょく",
         "リブホール",
-        "りぶほーる",
         "サンク",
-        "さんく",
         "サンリブBUONO"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外（ネットスーパー対象外）",
-        "note": "商業施設内の店舗は対象外の場合あり。テナント、食品スーパー以外のご利用、ネットスーパーは対象外。「サンリブ」「マルショク」「リブホール」「サンク」「サンリブBUONO」各店が対象。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 「サンリブ」・「マルショク」・「リブホール」・「サンク」・「サンリブBUONO」各店が対象となります。 テナント、ネットスーパーのご利用は対象外となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "三和・フードワン",
-      "group": null,
-      "aliases": [
-        "さんわ",
-        "ふーどわん",
-        "スーパー三和",
-        "すーぱーさんわ",
-        "フードワン",
-        "三和"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "食品スーパー以外のご利用は対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "スーパー魚長",
-      "group": "魚長",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
       "aliases": [
-        "すーぱーうおちょう",
-        "魚長",
-        "うおちょう",
         "生鮮乃木市場",
-        "せいせんのぎしじょう",
-        "生鮮げんき市場",
-        "せいせんげんきしじょう"
+        "生鮮げんき市場"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "食品スーパー以外のご利用は対象外。「生鮮乃木市場」「生鮮げんき市場」も対象。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 「生鮮乃木市場」・「生鮮げんき市場」も対象となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "近商ストア",
-      "group": "近鉄グループ",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
       "aliases": [
-        "きんしょうすとあ",
         "ハーベス",
-        "はーべす",
-        "Pochette",
-        "ぽしぇっと"
+        "Pochette"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外（ネットスーパー対象外）",
-        "note": "食品スーパー以外のご利用、ネットスーパーは対象外。「ハーベス」各店、「Pochette」も対象。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 「ハーベス」各店・「Pochette」も対象となります。 ネットスーパーは対象外となります。 食品スーパー以外のご利用は対象外となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "東急ストア",
-      "group": "東急グループ",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
       "aliases": [
-        "とうきゅうすとあ",
-        "東急",
-        "とうきゅう",
         "プレッセ",
-        "ぷれっせ",
-        "フードステーション",
-        "ふーどすてーしょん"
+        "フードステーション"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外（ネットスーパー対象外）",
-        "note": "商業施設内の店舗は対象外の場合あり。テナント、食品スーパー以外のご利用、ネットスーパーは対象外。「プレッセ」「フードステーション」も対象。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 「プレッセ」・「フードステーション」も対象となります。 テナント、ネットスーパーは対象外となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "東武ストア",
-      "group": "東武グループ",
-      "aliases": [
-        "とうぶすとあ",
-        "東武",
-        "とうぶ"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外（ネットショップ対象外）",
-        "note": "食品スーパー以外のご利用、ネットショップ、手ぶら決済、専門店売り場などは対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 ネットショップ、手ぶら決済、専門店売り場などのご利用は対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ドミー",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
       "group": null,
       "aliases": [
-        "どみー",
-        "DOMY"
+        "Domy"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "食品スーパー以外のご利用は対象外。一部対象外店舗あり。2026年12月16日利用分より優遇対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 一部対象外となる店舗がございます。 2026年12月16日ご利用分より、優遇対象外となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "肉のハナマサ",
-      "group": "花正",
-      "aliases": [
-        "にくのはなまさ",
-        "ハナマサ",
-        "はなまさ"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "食品スーパー以外のご利用、フランチャイズ店は対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 フランチャイズ店のご利用は対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ジャパンミート",
-      "group": "JMホールディングス",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
       "aliases": [
-        "じゃぱんみーと",
         "MEATMeet",
-        "みーとみーと",
-        "パワーマート",
-        "ぱわーまーと"
+        "パワーマート"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外",
-        "note": "食品スーパー以外のご利用は対象外。「MEATMeet」「パワーマート」も対象。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 「MEATMeet」・「パワーマート」も対象となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     },
     {
       "name": "フィール",
-      "group": "フィールコーポレーション",
-      "aliases": [
-        "ふぃーる",
-        "FEEL"
-      ],
-      "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外（インターネット対象外）",
-        "note": "商業施設内の店舗は対象外の場合あり。テナント、食品スーパー以外のご利用、インターネットは対象外。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
-      },
-      "official_list_url": null,
       "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
+      "group": null,
+      "aliases": [],
+      "conditions": {
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 テナント・インターネットでのご利用は対象外となります。"
+      },
+      "official_list_url": null
     },
     {
       "name": "ヤマナカ",
+      "card_type": "MUFG",
+      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
       "group": null,
       "aliases": [
-        "やまなか",
         "フランテ",
-        "ふらんて",
-        "フランテロゼ",
-        "ふらんてろぜ"
+        "フランテロゼ"
       ],
       "conditions": {
-        "payment_method": "クレジットカード決済、カード現物タッチ決済、Apple Pay(QUICPay)",
-        "mobile_order": "対象外",
-        "delivery": "対象外（ネットスーパー対象外）",
-        "note": "食品スーパー以外のご利用、ネットスーパーは対象外。「フランテ」「フランテロゼ」も対象。Apple PayのMastercardタッチ決済は対象外。Amexは条件が異なる可能性があるため公式サイトを確認推奨"
+        "payment_method": "Mastercard／Visa／JCB対象。",
+        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 「フランテ」・「フランテロゼ」も対象となります。 ネットスーパーのご利用は対象外となります。"
       },
-      "official_list_url": null,
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html"
+      "official_list_url": null
     }
   ]
 }

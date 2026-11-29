@@ -1,16 +1,11 @@
-import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-import check_model
 import local_updater
-import scraper
-from gemini_config import configured_model
-from scraper import clean_html_aggressive
 
-from scrape_common import decode_bytes, is_useful_content, repair_mojibake
+from scrape_common import decode_bytes, extract_mufg_section_text, is_useful_content, repair_mojibake
 
 
 class ScrapeCommonTests(unittest.TestCase):
@@ -46,8 +41,8 @@ class MufgCacheTests(unittest.TestCase):
             self.assertTrue(local_updater.fetch_and_save("MUFG", local_updater.URLS["MUFG"]))
             cached = (Path(tmp) / "MUFG.html").read_text(encoding="utf-8")
             self.assertIn('id="anc01"', cached)
-            extracted = clean_html_aggressive(cached, "MUFG")
-            self.assertEqual(extracted, clean_html_aggressive(html, "MUFG"))
+            extracted = extract_mufg_section_text(cached)
+            self.assertEqual(extracted, extract_mufg_section_text(html))
             self.assertTrue(is_useful_content("MUFG", extracted))
             self.assertIn("& <条件>", extracted)
             self.assertNotIn("対象外の説明", extracted)
@@ -67,44 +62,6 @@ class MufgCacheTests(unittest.TestCase):
     @staticmethod
     def response(html):
         return Mock(content=html.encode("utf-8"), headers={"content-type": "text/html; charset=utf-8"})
-
-
-class UpdateRecoveryTests(unittest.TestCase):
-    def test_shared_default_migrates_legacy_alias_and_honors_explicit_models(self):
-        for configured, expected in [
-            ("", "gemini-3.8-flash"),
-            ("gemini-flash-latest", "gemini-3.8-flash"),
-            ("gemini-3.5-flash-lite", "gemini-3.5-flash-lite"),
-        ]:
-            with self.subTest(configured=configured), patch.dict(os.environ, {"GEMINI_MODEL_ID": configured}):
-                self.assertEqual(configured_model(), expected)
-
-    def test_health_check_requires_actual_json_generation(self):
-        with patch.object(check_model, "create_client") as factory:
-            context = factory.return_value
-            generate = context.__enter__.return_value.models.generate_content
-            generate.return_value.text = '{"ok": true}'
-            check_model.check_model_config()
-            generate.assert_called_once()
-            context.__exit__.assert_called_once_with(None, None, None)
-
-            generate.side_effect = RuntimeError("404")
-            with self.assertRaisesRegex(RuntimeError, "404"):
-                check_model.check_model_config()
-            self.assertEqual(context.__exit__.call_count, 2)
-
-    def test_failed_generation_exits_and_keeps_existing_output(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "data.json"
-            existing = '{"stores":[{"name":"既存"}]}'
-            path.write_text(existing, encoding="utf-8")
-            with patch.object(scraper, "DATA_FILE", path), patch.object(
-                scraper, "fetch_and_extract", side_effect=[[{"name": "新規"}], None]
-            ), patch.object(scraper, "REFERRAL_URLS", {}), patch.object(scraper.time, "sleep"):
-                with self.assertRaises(SystemExit) as exit_error:
-                    scraper.main()
-            self.assertEqual(exit_error.exception.code, 1)
-            self.assertEqual(path.read_text(encoding="utf-8"), existing)
 
 
 if __name__ == "__main__":

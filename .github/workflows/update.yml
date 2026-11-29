@@ -1,59 +1,29 @@
-name: Daily Data Update
+name: Validate Search Data
 
 on:
+  pull_request:
+    branches: [main]
+    paths: ['scraper.py', 'scrape_common.py', 'requirements.txt', 'verify.cjs', 'test_scrape_common.py', 'index.html', 'data.json', '.github/workflows/update.yml']
   push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/update.yml'
-      - 'scraper.py'
-      - 'scrape_common.py'
-      - 'local_updater.py'
-      - 'gemini_config.py'
-      - 'check_model.py'
-      - 'test_scrape_common.py'
-      - 'html_cache/**'
-  schedule:
-    - cron: '0 18 * * *' # 日本時間午前3時
+    branches: [main]
+    paths: ['scraper.py', 'scrape_common.py', 'requirements.txt', 'verify.cjs', 'test_scrape_common.py', 'index.html', 'data.json', '.github/workflows/update.yml']
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          
       - name: Install dependencies
-        run: |
-          pip install requests google-genai trafilatura beautifulsoup4
-
-      - name: Run preflight checks
-        run: |
-          python -m unittest test_scrape_common.py
-          python scraper.py --check-sources
-          python scraper.py --check-sources --cache-only
-          
-      - name: Run Scraper
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL_ID: ${{ vars.GEMINI_MODEL_ID }}
-          # リファラルURLを環境変数としてスクリプトに渡す
-          SMBC_REFERRAL_URL: ${{ vars.SMBC_REFERRAL_URL }}
-          MUFG_REFERRAL_URL: ${{ vars.MUFG_REFERRAL_URL }}
-        run: python scraper.py
-        
-      - name: Commit and Push
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json
-          git commit -m "Update store data" || exit 0
-          git pull --rebase origin main
-          git push
+        run: pip install -r requirements.txt
+      - name: Run parser utility tests
+        run: python -m unittest test_scrape_common.py
+      - name: Validate data and store search
+        run: node verify.cjs
