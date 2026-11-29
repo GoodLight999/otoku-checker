@@ -5,4 +5,4 @@
 `python -m pip install -r requirements.txt` の後で `python scraper.py` を実行します。
 カード発行会社のHTMLを直接取得し、LLMやAPIキーを使わずに抽出します。公式HTMLの取得や検証に失敗した場合は、直前の `data.json` が維持されます。日付付きの例外は公式の条件文を表示します。
 
-`node verify.cjs` でデータと検索の動作を確認できます。GitHub Actions の Daily Data Update が日本時間03:00に更新を開始し、Search Data Health Check が09:00に公開データを確認します。旧キャッシュと更新補助スクリプトは旧環境との互換性のために残していますが、通常の更新とヘルスチェックは使いません。
+`node verify.cjs` でデータと検索の動作を確認できます。日本時間03:00の定期更新は、両社の公式サイトに接続できるDotの実行環境からコードを実行します。GitHub Actions はリポジトリのデータを検証し、Search Data Health Check が09:00に公開データを確認します。旧キャッシュと更新補助スクリプトは旧環境との互換性のために残していますが、通常の更新とヘルスチェックは使いません。
