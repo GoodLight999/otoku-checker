@@ -1,6 +1,7 @@
 const vm = require('node:vm');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 
 async function run() {
   const html = fs.readFileSync('index.html', 'utf8');
@@ -55,6 +56,7 @@ async function run() {
     assert.match(search('UCC Cafe Plaza'), /上島珈琲店/);
   }
   assert.match(search('存在しないチェーン999'), /該当なし/);
+  execFileSync(process.execPath, ['verify-ui.cjs', ...(process.argv[2] ? [process.argv[2]] : [])], { stdio: 'inherit' });
   console.log(data.stores.length + ' entries: data schema, store search and official links passed');
 }
 run().catch(e => {console.error(e);process.exitCode=1;});

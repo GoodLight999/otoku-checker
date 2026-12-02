@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>おトク還元チェッカー</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', 'Noto Sans JP', sans-serif; background-color: #f1f5f9; }
@@ -60,7 +60,10 @@
             </div>
         </div>
 
-        <div id="results" class="space-y-5"></div>
+        <div id="results" class="space-y-5">
+            <p class="text-center mt-10">データ読み込み中…</p>
+        </div>
+        <button id="retry-load" type="button" hidden class="mx-auto mt-4 rounded border border-slate-300 px-4 py-2">再読み込み</button>
 
         <footer class="mt-16 text-center pb-12">
             <div id="affiliate-footer" class="mb-10 border-t border-slate-200 pt-10"></div>
@@ -79,7 +82,8 @@
     </div>
 
     <script>
-        let storeData = { meta: {}, stores: [] };
+        let storeData = null;
+        let loadState = "loading";
         
         const searchInput = document.getElementById('search');
         const smbcInput = document.getElementById('smbc-rate');
@@ -87,27 +91,54 @@
         const resultsDiv = document.getElementById('results');
         const footerDiv = document.getElementById('affiliate-footer');
 
-        smbcInput.value = localStorage.getItem('otoku-rate-smbc') || "7.0";
-        mufgInput.value = localStorage.getItem('otoku-rate-mufg') || "5.5";
+        const retryButton = document.getElementById('retry-load');
 
-        [searchInput, smbcInput, mufgInput].forEach(el => el.addEventListener('input', () => {
-            localStorage.setItem('otoku-rate-smbc', smbcInput.value);
-            localStorage.setItem('otoku-rate-mufg', mufgInput.value);
-            render();
-        }));
+        function savedRate(key, fallback) {
+            try {
+                return localStorage.getItem(key) ?? fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        smbcInput.value = savedRate('otoku-rate-smbc', '7.0');
+        mufgInput.value = savedRate('otoku-rate-mufg', '5.5');
+
+        searchInput.addEventListener('input', render);
+        [[smbcInput, 'otoku-rate-smbc'], [mufgInput, 'otoku-rate-mufg']].forEach(([input, key]) => {
+            input.addEventListener('input', () => {
+                try {
+                    localStorage.setItem(key, input.value);
+                } catch {
+                    // Keep editing and searching available when storage is blocked.
+                }
+                render();
+            });
+        });
 
         const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 
-        fetch('./data.json')
-            .then(res => {
+        async function loadStoreData() {
+            loadState = 'loading';
+            render();
+            try {
+                const res = await fetch('./data.json', { cache: 'no-cache' });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
-                return res.json();
-            })
-            .then(data => {
+                const data = await res.json();
+                if (!Array.isArray(data) && !Array.isArray(data?.stores)) {
+                    throw new Error('Invalid store data');
+                }
                 storeData = data;
+                loadState = 'ready';
                 render();
-            })
-            .catch(err => resultsDiv.innerHTML = '<p class="text-center text-red-400 font-bold mt-10">データ読み込みエラー</p>');
+            } catch {
+                loadState = 'error';
+                render();
+            }
+        }
+
+        retryButton.addEventListener('click', loadStoreData);
+        loadStoreData();
 
         function normalizeSearchText(str) {
             if (!str) return "";
@@ -142,6 +173,12 @@
         }
 
         function render() {
+            retryButton.hidden = loadState !== 'error';
+            if (loadState !== 'ready') {
+                const message = loadState === 'loading' ? 'データ読み込み中…' : 'データ読み込みエラー';
+                resultsDiv.innerHTML = '<p role="status" class="text-center mt-10 font-bold">' + message + '</p>';
+                return;
+            }
             const rawQuery = searchInput.value;
             const queries = splitSearchQueries(rawQuery);
             
