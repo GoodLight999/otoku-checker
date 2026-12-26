@@ -1,6 +1,6 @@
 {
   "meta": {
-    "mufg_general": "下記いずれかのご利用方法でのお支払いが本サービスの対象となります。 ①クレジットカードでのご利用 ② タッチ決済 （カード現物による非接触型カード決済）でのご利用 ③ Apple Pay （QUICPay<クイックペイ>でのお支払いのみ対象）でのご利用 Apple Pay によるMastercardタッチ決済は対象外となります。 アカチャンホンポでのQUICPayご利用分は対象外となります。",
+    "mufg_general": "下記いずれかのご利用方法でのお支払いが本サービスの対象となります。 ①クレジットカードでのご利用 ② タッチ決済 （カード現物による非接触型カード決済）でのご利用 ③ Apple Pay （QUICPay<クイックペイ>でのお支払いのみ対象）でのご利用 Apple Pay によるMastercardタッチ決済は対象外となります。 アカチャンホンポでのQUICPayご利用分は対象外となります。 ※グローバルポイント Walletでのスマホ決済は、本サービスの対象外です。 ※スマホでのタッチ決済は、本サービスの対象外です。 ※Apple Pay（QUICPay）は、JCBまたはAmerican Express ® ではご利用いただけません。",
     "smbc_url": "https://pc.moppy.jp/entry/invite.php?invite=Gupre100&s_id=149052",
     "smbc_catch": "三井住友カードの発行・特典を見る",
     "mufg_url": "https://pc.moppy.jp/entry/invite.php?invite=Gupre100&s_id=159811",
@@ -356,18 +356,6 @@
       "official_list_url": null
     },
     {
-      "name": "桃菜",
-      "card_type": "SMBC",
-      "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
-      "group": "すかいらーくグループ",
-      "aliases": [],
-      "conditions": {
-        "payment_method": "店頭ではスマートフォンのタッチ決済が対象。",
-        "note": "商業施設内にある店舗など、一部ポイント加算の対象にならない店舗がございます。ご利用前の事前のエントリーなどは必要ございません。"
-      },
-      "official_list_url": null
-    },
-    {
       "name": "八郎そば",
       "card_type": "SMBC",
       "source_url": "https://www.smbc-card.com/mem/wp/vpoint_up_program/index.jsp",
@@ -506,8 +494,8 @@
         "7-Eleven"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 複合商業施設内にある店舗など、一部対象外となる場合がございます。 オンラインショッピング、デリバリーサービスなどのご利用は対象外となります。 セブン自販機のご利用は対象外となります。 スマホレジのご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 複合商業施設内にある店舗など、一部対象外となる場合がございます。 オンラインショッピング、デリバリーサービスなどのご利用は対象外となります。 セブン自販機のご利用は対象外となります。 スマホレジのご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -522,8 +510,8 @@
         "ローソンストア100"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 「ナチュラルローソン」・「ローソンストア100」も対象となります。 複合商業施設内にある店舗、駅などビル内の店舗、ガソリンスタンド併設店舗など、一部対象外となる場合がございます。 オンラインショッピング、デリバリーサービスなどのご利用は対象外となります。 スマホレジのご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 「ナチュラルローソン」・「ローソンストア100」も対象となります。 複合商業施設内にある店舗、駅などビル内の店舗、ガソリンスタンド併設店舗など、一部対象外となる場合がございます。 オンラインショッピング、デリバリーサービスなどのご利用は対象外となります。 スマホレジのご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -534,8 +522,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 自販機上のタッチ決済（クレジットカードタッチ決済／QUICPay<クイックペイ>）でのご利用分が対象になります。 Coke ON Pay、Coke ON Passご利用分（Coke ON ® アプリにて対象カードを登録しての決済利用）も対象となります（Apple Pay利用分は対象外です）。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 自販機上のタッチ決済（クレジットカードタッチ決済／QUICPay<クイックペイ>）でのご利用分が対象になります。 Coke ON Pay、Coke ON Passご利用分（Coke ON ® アプリにて対象カードを登録しての決済利用）も対象となります（Apple Pay利用分は対象外です）。"
       },
       "official_list_url": null
     },
@@ -549,8 +537,8 @@
         "UCC Cafe Plaza"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 「上島珈琲店」・「UCC Cafe Plaza」各店が対象となります。 複合商業施設内にある店舗など、一部対象外となる場合がございます。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 「上島珈琲店」・「UCC Cafe Plaza」各店が対象となります。 複合商業施設内にある店舗など、一部対象外となる場合がございます。"
       },
       "official_list_url": null
     },
@@ -561,8 +549,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 複合商業施設内にある店舗など、一部対象外となる場合がございます。 モバイルオーダー、クリエカードチャージは対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 複合商業施設内にある店舗など、一部対象外となる場合がございます。 モバイルオーダー、クリエカードチャージは対象外となります。"
       },
       "official_list_url": null
     },
@@ -576,8 +564,8 @@
         "Starbucks"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 スターバックス カードへのオンライン入金のみ対象です。 Apple Pay や店頭でのご入金、ご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 スターバックス カードへのオンライン入金のみ対象です。 Apple Pay や店頭でのご入金、ご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -588,8 +576,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 複合商業施設内にある店舗（ららぽーとTOKYO-BAY店）など、一部対象外となる場合がございます。 スマホでお持ち帰り、どこでもくら寿司、通販などのオンライン事前決済は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 複合商業施設内にある店舗（ららぽーとTOKYO-BAY店）など、一部対象外となる場合がございます。 スマホでお持ち帰り、どこでもくら寿司、通販などのオンライン事前決済は対象外となります。"
       },
       "official_list_url": null
     },
@@ -600,8 +588,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 複合商業施設内にある店舗など、一部対象外となる場合がございます。 オンライン決済は対象外となります。 「京樽スシロー」・「スシローToGo」でのご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 「お持ち帰りネット注文」も対象となります。 Uber Eats 、出前館などのデリバリーは対象外となります。 複合商業施設内にある店舗など、一部対象外となる場合がございます。"
       },
       "official_list_url": null
     },
@@ -612,8 +600,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 ピザハット公式サイトおよび公式アプリでのオンライン注文時のクレジットカード決済が対象となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 ピザハット公式サイトおよび公式アプリでのオンライン注文時のクレジットカード決済が対象となります。"
       },
       "official_list_url": null
     },
@@ -626,8 +614,8 @@
         "まつや"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 店舗券売機・セルフレジでのクレジットカード決済およびApple Pay（QUICPay）ご利用分が対象となります。 高速道路等のSA・PA内にある店舗など一部対象外となる店舗がございます。",
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 店舗券売機・セルフレジでのクレジットカード決済およびApple Pay（QUICPay）ご利用分が対象となります。 高速道路等のSA・PA内にある店舗など一部対象外となる店舗がございます。",
         "mobile_order": "松弁ネット、松屋モバイルオーダー、松弁デリバリーでのクレジットカード決済ご利用分が対象となります。 松弁ネット、松屋モバイルオーダー、松弁デリバリーでご利用可能な松屋フーズのブランド全てが本サービスの対象となります。 松屋公式オンラインショップでのご利用は対象外となります。 新ブランドや新店舗オープン時は順次ポイント優遇の対象に追加しますので、ポイント加算の対象とならない期間がございます。"
       },
       "official_list_url": null
@@ -641,8 +629,8 @@
         "まつのや"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 店舗券売機・セルフレジでのクレジットカード決済およびApple Pay（QUICPay）ご利用分が対象となります。 高速道路等のSA・PA内にある店舗など一部対象外となる店舗がございます。",
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 店舗券売機・セルフレジでのクレジットカード決済およびApple Pay（QUICPay）ご利用分が対象となります。 高速道路等のSA・PA内にある店舗など一部対象外となる店舗がございます。",
         "mobile_order": "松弁ネット、松屋モバイルオーダー、松弁デリバリーでのクレジットカード決済ご利用分が対象となります。 松弁ネット、松屋モバイルオーダー、松弁デリバリーでご利用可能な松屋フーズのブランド全てが本サービスの対象となります。 松屋公式オンラインショップでのご利用は対象外となります。 新ブランドや新店舗オープン時は順次ポイント優遇の対象に追加しますので、ポイント加算の対象とならない期間がございます。"
       },
       "official_list_url": null
@@ -654,8 +642,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 店舗券売機・セルフレジでのクレジットカード決済およびApple Pay（QUICPay）ご利用分が対象となります。 高速道路等のSA・PA内にある店舗など一部対象外となる店舗がございます。",
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 店舗券売機・セルフレジでのクレジットカード決済およびApple Pay（QUICPay）ご利用分が対象となります。 高速道路等のSA・PA内にある店舗など一部対象外となる店舗がございます。",
         "mobile_order": "松弁ネット、松屋モバイルオーダー、松弁デリバリーでのクレジットカード決済ご利用分が対象となります。 松弁ネット、松屋モバイルオーダー、松弁デリバリーでご利用可能な松屋フーズのブランド全てが本サービスの対象となります。 松屋公式オンラインショップでのご利用は対象外となります。 新ブランドや新店舗オープン時は順次ポイント優遇の対象に追加しますので、ポイント加算の対象とならない期間がございます。"
       },
       "official_list_url": null
@@ -667,8 +655,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 店頭決済および公式アプリでのモバイルオーダーのクレジット決済が対象となります。 複合商業施設内にある店舗など、一部対象外となる場合がございます。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 店頭決済および公式アプリでのモバイルオーダーのクレジット決済が対象となります。 複合商業施設内にある店舗など、一部対象外となる場合がございます。"
       },
       "official_list_url": null
     },
@@ -681,8 +669,8 @@
         "アカチャンホンポ Online Shop"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 「アカチャンホンポ Online Shop」も対象となります。 アカチャンホンポ店頭でのご利用は、Mastercard ® 、JCB,Visaのみポイント優遇の対象です。 QUICPayご利用分は、対象外となります。 複合商業施設内にある店舗やフランチャイズ店舗など、一部対象外となる場合がございます。 対象店舗は こちら をご確認ください。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 「アカチャンホンポ Online Shop」も対象となります。 QUICPayご利用分は、対象外となります。 複合商業施設内にある店舗やフランチャイズ店舗など、一部対象外となる場合がございます。 対象店舗は こちら をご確認ください。"
       },
       "official_list_url": null
     },
@@ -693,8 +681,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 入会金、月会費のご利用が対象です。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 入会金、月会費のご利用が対象です。"
       },
       "official_list_url": null
     },
@@ -705,8 +693,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 ショッピングセンターアズパーク内の専門店・花いちばアズガーデンのご利用は対象外となります。 お買い上げのレジが違う売り場でのご利用は対象外となります。 クイックコマース、インターネットのご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 ショッピングセンターアズパーク内の専門店・花いちばアズガーデンのご利用は対象外となります。 お買い上げのレジが違う売り場でのご利用は対象外となります。 クイックコマース、インターネットのご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -717,8 +705,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 ネットスーパーのご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 ネットスーパーのご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -729,8 +717,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 ネットスーパーのご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 ネットスーパーのご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -741,8 +729,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 オンラインストア、ネットスーパーは対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 オンラインストア、ネットスーパーは対象外となります。"
       },
       "official_list_url": null
     },
@@ -759,8 +747,8 @@
         "サンリブBUONO"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 「サンリブ」・「マルショク」・「リブホール」・「サンク」・「サンリブBUONO」各店が対象となります。 テナント、ネットスーパーのご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 「サンリブ」・「マルショク」・「リブホール」・「サンク」・「サンリブBUONO」各店が対象となります。 テナント、ネットスーパーのご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -769,10 +757,13 @@
       "card_type": "MUFG",
       "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
       "group": null,
-      "aliases": [],
+      "aliases": [
+        "スーパー三和",
+        "フードワン"
+      ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -786,8 +777,8 @@
         "生鮮げんき市場"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 「生鮮乃木市場」・「生鮮げんき市場」も対象となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 「生鮮乃木市場」・「生鮮げんき市場」も対象となります。"
       },
       "official_list_url": null
     },
@@ -801,8 +792,8 @@
         "Pochette"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 「ハーベス」各店・「Pochette」も対象となります。 ネットスーパーは対象外となります。 食品スーパー以外のご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 「ハーベス」各店・「Pochette」も対象となります。 ネットスーパーは対象外となります。 食品スーパー以外のご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -816,8 +807,8 @@
         "フードステーション"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 「プレッセ」・「フードステーション」も対象となります。 テナント、ネットスーパーは対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 「プレッセ」・「フードステーション」も対象となります。 テナント、ネットスーパーは対象外となります。"
       },
       "official_list_url": null
     },
@@ -828,22 +819,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 ネットショップ、手ぶら決済、専門店売り場などのご利用は対象外となります。"
-      },
-      "official_list_url": null
-    },
-    {
-      "name": "ドミー",
-      "card_type": "MUFG",
-      "source_url": "https://www.cr.mufg.jp/mufgcard/point/global/save/convenience_store/index.html",
-      "group": null,
-      "aliases": [
-        "Domy"
-      ],
-      "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 一部対象外となる店舗がございます。 2026年12月16日ご利用分より、優遇対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 ネットショップ、手ぶら決済、専門店売り場などのご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -854,8 +831,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 フランチャイズ店のご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 フランチャイズ店のご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -869,8 +846,8 @@
         "パワーマート"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 「MEATMeet」・「パワーマート」も対象となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 「MEATMeet」・「パワーマート」も対象となります。"
       },
       "official_list_url": null
     },
@@ -881,8 +858,8 @@
       "group": null,
       "aliases": [],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの対象店舗一覧には掲載なし。 各店舗、食品スーパー以外のご利用は対象外となります。 テナント・インターネットでのご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 テナント・インターネットでのご利用は対象外となります。"
       },
       "official_list_url": null
     },
@@ -896,8 +873,8 @@
         "フランテロゼ"
       ],
       "conditions": {
-        "payment_method": "Mastercard／Visa／JCB対象。",
-        "note": "Amexの一覧にも掲載。 各店舗、食品スーパー以外のご利用は対象外となります。 「フランテ」・「フランテロゼ」も対象となります。 ネットスーパーのご利用は対象外となります。"
+        "payment_method": "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。",
+        "note": "Amexも対象。 各店舗、食品スーパー以外のご利用は対象外となります。 「フランテ」・「フランテロゼ」も対象となります。 ネットスーパーのご利用は対象外となります。"
       },
       "official_list_url": null
     }
