@@ -49,9 +49,13 @@ async function run() {
   if (process.env.SNAPSHOT_TEST === '1') {
     assert.match(search('スタバ'), /Apple Pay.*オンライン入金/s);
     assert.match(search('王将'), /テイクアウトネット予約事前決済.*店内モバイルオーダーは対象となりません/s);
-    assert.match(search('くら寿司'), /Amexの対象店舗一覧には掲載なし/);
-    assert.match(search('スシロー'), /Amexの一覧にも掲載/);
-    assert.match(search('ドミー'), /2026年12月16日/);
+    assert.match(search('くら寿司'), /Amexも対象/);
+    assert.match(search('スシロー'), /お持ち帰りネット注文.*デリバリーは対象外/s);
+    assert.match(search('オーケー'), /Amexも対象.*ネットスーパーのご利用は対象外/s);
+    assert.match(search('アカチャンホンポ'), /QUICPayご利用分は、対象外/);
+    assert.match(search('ドミー'), /該当なし/);
+    assert.match(search('桃菜'), /該当なし/);
+    assert.doesNotMatch(html, /対象店舗や条件が大きく異なる場合があります/);
     assert.match(search('ミニストップ'), /2027年2月1日/);
     assert.match(search('UCC Cafe Plaza'), /上島珈琲店/);
   }

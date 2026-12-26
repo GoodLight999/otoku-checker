@@ -134,23 +134,62 @@ def parse_mufg(html):
     s = BeautifulSoup(html, "html.parser").select_one("#anc01")
     if s is None:
         raise ValueError("MUFG: missing #anc01")
-    logos = []
     category = r"(?:コンビニ|自販機|カフェ・飲食店|ライフスタイル|スーパー)"
-    for i in s.select("#apuriLinkParticipatingStores img"):
-        alt = i.get("alt", "")
-        if " ロゴ" not in alt:
-            continue
+
+    def logo_names(alt):
         names = set()
         tail = alt.split("対象店舗によっては")[0]
         for m in re.finditer(r"\s*(.*?)\s+ロゴ(?:※[0-9]+)?", tail):
-            name = re.sub(r"^"+category+r"\s+", "", m[1].strip())
+            name = re.sub(r"^" + category + r"\s+", "", m[1].strip())
             names.add(key(name))
-        if names and names not in logos:
-            logos.append(names)
-    if len(logos) != 2:
+        return names
+
+    card_sections = [h.parent for h in s.select("h3") if text(h) == "対象カード"]
+    explicit_all = len(card_sections) == 1 and bool(re.search(
+        r"Mastercard／Visa／JCB／American Express\s*®?\s*いずれの国際ブランドも対象です。",
+        text(card_sections[0])))
+    store_section = s.select_one("#apuriLinkParticipatingStores")
+    panels = store_section.select(".tabCntItem") if store_section else []
+    panel_names = []
+    for panel in panels:
+        images = [i for i in panel.select("img") if " ロゴ" in i.get("alt", "")]
+        # Desktop/mobile images are variants of a single store list, not brand tabs.
+        if len(images) != 2 or {tuple(i.get("class", [])) for i in images} != {("pcOnly",), ("spOnly",)}:
+            raise ValueError("MUFG: missing or ambiguous responsive store images")
+        if images[0]["alt"] != images[1]["alt"]:
+            raise ValueError("MUFG: inconsistent desktop/mobile store lists")
+        panel_names.append(logo_names(images[0]["alt"]))
+    if len(panel_names) == 1 and explicit_all:
+        std = amex = panel_names[0]
+        unified = True
+    elif len(panel_names) == 2 and not explicit_all:
+        # Historical layout: both lists must be positively identified by tab labels.
+        # Do not assign international brands by list size alone.
+        panels_by_id = {p.get("id"): names for p, names in zip(panels, panel_names)}
+        by_brand = {}
+        for a in store_section.select("a[href], [aria-controls]"):
+            target = a.get("aria-controls") or a.get("href", "").removeprefix("#")
+            if target not in panels_by_id:
+                continue
+            label = text(a)
+            if all(x in label for x in ("Mastercard", "Visa", "JCB")) and "American Express" not in label:
+                brand = "std"
+            elif "American Express" in label or "アメリカン・エキスプレス" in label:
+                brand = "amex"
+            else:
+                continue
+            if brand in by_brand and by_brand[brand] != panels_by_id[target]:
+                raise ValueError("MUFG: inconsistent legacy brand labels")
+            by_brand[brand] = panels_by_id[target]
+        if set(by_brand) != {"std", "amex"}:
+            raise ValueError("MUFG: missing historical brand labels")
+        std, amex = by_brand["std"], by_brand["amex"]
+        if not amex < std:
+            raise ValueError("MUFG: unexpected brand lists")
+        unified = False
+    else:
         raise ValueError("MUFG: missing or ambiguous brand tabs")
-    std, amex = sorted(logos, key=len, reverse=True)
-    if len(std) < 25 or len(amex) < 10 or not amex < std:
+    if len(std) < 25 or len(amex) < 10:
         raise ValueError("MUFG: unexpected brand lists")
     rows = {}
     net_conditions = []
@@ -158,6 +197,14 @@ def parse_mufg(html):
     if not common:
         raise ValueError("MUFG: missing general payment conditions")
     common = common.removeprefix("対象のご利用方法 ").strip()
+    if unified:
+        global_notes = [text(li) for li in BeautifulSoup(html, "html.parser").select("li")
+                        if text(li).startswith("※Apple Pay（QUICPay）は、JCBまたはAmerican Express") or
+                        text(li).startswith("※スマホでのタッチ決済は、本サービスの対象外です。") or
+                        text(li).startswith("※グローバルポイント Walletでのスマホ決済は、本サービスの対象外です。")]
+        if len(unique(global_notes)) != 3:
+            raise ValueError("MUFG: missing global payment conditions")
+        common = " ".join([common, *unique(global_notes)])
     for section in s.select(".acdContent"):
         heads = section.select(":scope > ul.listType05")
         if not heads:
@@ -186,21 +233,31 @@ def parse_mufg(html):
                 item = row("MUFG", name)
                 k = key(name)
                 logo = MUFG_LOGO_NAMES.get(k, k)
-                if logo not in std:
+                store_logos = {logo}
+                if unified and k == key("三和・フードワン"):
+                    store_logos = {key("スーパー三和"), key("フードワン")}
+                    item["aliases"].extend(["スーパー三和", "フードワン"])
+                if not store_logos <= std:
                     raise ValueError(f"MUFG: {name} not in Mastercard/Visa/JCB tab")
-                item["conditions"]["payment_method"] = "Mastercard／Visa／JCB対象。"
-                brand = "Amexの一覧にも掲載。" if logo in amex else "Amexの対象店舗一覧には掲載なし。"
+                item["conditions"]["payment_method"] = "Mastercard／Visa／JCB／American Express対象。各店舗・利用方法の条件に従います。" if unified else "Mastercard／Visa／JCB対象。"
+                brand = ("Amexも対象。" if unified else
+                         "Amexの一覧にも掲載。" if store_logos <= amex else "Amexの対象店舗一覧には掲載なし。")
                 item["conditions"]["note"] = " ".join(unique([brand, *notes]))
                 item["official_list_url"] = next((x for x in links if x), None)
                 for note in notes:
                     if re.search(r"(も対象|各店が対象)", note):
                         item["aliases"].extend(re.findall(r"「([^」]+)」", note))
-                item["aliases"] = unique(item["aliases"])
+                item["aliases"] = unique(a for a in item["aliases"] if a != "お持ち帰りネット注文")
                 rows[k] = item
     for name in ("松屋", "松のや", "マイカリー食堂"):
         if not net_conditions or key(name) not in rows:
             raise ValueError("MUFG: missing Matsuya channel conditions")
         rows[key(name)]["conditions"]["mobile_order"] = " ".join(net_conditions)
+    if unified:
+        covered_logos = {MUFG_LOGO_NAMES.get(key(r["name"]), key(r["name"])) for r in rows.values()}
+        covered_logos.update(key(a) for r in rows.values() for a in r["aliases"])
+        if std - covered_logos:
+            raise ValueError("MUFG: listed stores missing detail rows or aliases")
     if len(rows) < 25:
         raise ValueError("MUFG: unexpected listing size")
     return list(rows.values()), common
