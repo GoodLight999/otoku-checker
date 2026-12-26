@@ -1,9 +1,11 @@
 import tempfile
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 import local_updater
+import scraper
 
 from scrape_common import decode_bytes, extract_mufg_section_text, is_useful_content, repair_mojibake
 
@@ -62,6 +64,86 @@ class MufgCacheTests(unittest.TestCase):
     @staticmethod
     def response(html):
         return Mock(content=html.encode("utf-8"), headers={"content-type": "text/html; charset=utf-8"})
+
+
+class MufgStoreParserTests(unittest.TestCase):
+    # Minimal synthetic HTML models schema, not a copy of the issuer page.
+    names = ["スシロー", "オーケー", "くら寿司", "アカチャンホンポ", "松屋", "松のや", "マイカリー食堂"] + [f"店舗{i:02d}" for i in range(22)]
+
+    @classmethod
+    def fixture(cls, legacy=False):
+        def panel(id, names):
+            alt = " ".join(f"{name} ロゴ" for name in names)
+            return (f'<div class="tabCntItem" id="{id}">'
+                    f'<img class="pcOnly" alt="{alt}"><img class="spOnly" alt="{alt}"></div>')
+        # Each group of photos must be explicitly identified for the old layout.
+        if legacy:
+            cards = "<p>国際ブランド別に対象店舗を確認してください。</p>"
+            subset = [n for n in cls.names if n not in ("くら寿司", "オーケー")]
+            panels = ('<a href="#std">Mastercard／Visa／JCB</a>'
+                      '<a href="#amex">American Express</a>' + panel("std", cls.names) + panel("amex", subset))
+        else:
+            cards = "<p>Mastercard／Visa／JCB／American Express ® いずれの国際ブランドも対象です。</p>"
+            panels = panel("all", cls.names)
+        notes = {"スシロー": ["「お持ち帰りネット注文」も対象となります。", "デリバリーは対象外となります。"],
+                 "オーケー": ["ネットスーパーのご利用は対象外となります。"],
+                 "アカチャンホンポ": ["QUICPayご利用分は、対象外となります。"]}
+        def detail(name, lines=()):
+            return f'<ul class="listType05"><li>●{name}</li></ul>' + ('<ul class="listType01">' + ''.join(f'<li>{line}</li>' for line in lines) + '</ul>' if lines else '')
+        details = ''.join(detail(n, notes.get(n, [])) for n in cls.names if n not in ("松屋", "松のや", "マイカリー食堂"))
+        details += detail("松屋・松のや・マイカリー食堂（店舗券売機）", ["店頭対象"]) + detail("松弁ネット", ["公式注文対象"])
+        general = ('<ul><li>※グローバルポイント Walletでのスマホ決済は、本サービスの対象外です。</li>'
+                   '<li>※スマホでのタッチ決済は、本サービスの対象外です。</li>'
+                   '<li>※Apple Pay（QUICPay）は、JCBまたはAmerican Express ® ではご利用いただけません。</li></ul>')
+        return (f'<section id="anc01"><section><h3>対象カード</h3>{cards}</section>'
+                f'<section id="apuriLinkParticipatingStores">{panels}</section>'
+                f'<div class="acdContent">{details}</div><section><h3>対象のご利用方法</h3><p>カード払い対象</p></section></section>{general}')
+
+    def test_unified_brand_and_channel_rules(self):
+        rows, common = scraper.parse_mufg(self.fixture())
+        rows = {r["name"]: r for r in rows}
+        self.assertEqual(set(rows), set(self.names))
+        for r in rows.values():
+            self.assertIn("American Express対象", r["conditions"]["payment_method"])
+            self.assertIn("Amexも対象", r["conditions"]["note"])
+        self.assertIn("お持ち帰りネット注文", rows["スシロー"]["conditions"]["note"])
+        self.assertIn("デリバリーは対象外", rows["スシロー"]["conditions"]["note"])
+        self.assertNotIn("お持ち帰りネット注文", rows["スシロー"]["aliases"])
+        self.assertIn("ネットスーパーのご利用は対象外", rows["オーケー"]["conditions"]["note"])
+        self.assertIn("QUICPayご利用分は、対象外", rows["アカチャンホンポ"]["conditions"]["note"])
+        self.assertIn("JCBまたはAmerican Express", common)
+        self.assertIn("スマホでのタッチ決済は、本サービスの対象外", common)
+
+    def test_legacy_nonidentical_brand_lists(self):
+        rows, _ = scraper.parse_mufg(self.fixture(legacy=True))
+        rows = {r["name"]: r for r in rows}
+        self.assertIn("Amexの一覧にも掲載", rows["スシロー"]["conditions"]["note"])
+        self.assertIn("Amexの対象店舗一覧には掲載なし", rows["くら寿司"]["conditions"]["note"])
+
+    def test_unidentified_or_inconsistent_lists_fail(self):
+        valid = self.fixture()
+        cases = {
+            "missing_declaration": valid.replace("いずれの国際ブランドも対象です。", ""),
+            "missing_mobile": valid.replace('class="spOnly"', 'class="other"'),
+            "different_images": valid.replace("オーケー ロゴ", "", 1),
+            "missing_detail": valid.replace('<ul class="listType05"><li>●店舗00</li></ul>', ""),
+            "missing_payment_condition": valid.replace("※スマホでのタッチ決済は、本サービスの対象外です。", ""),
+            "unlabelled_legacy": self.fixture(legacy=True).replace('>American Express</a>', '>別ブランド</a>'),
+        }
+        for case, bad in cases.items():
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                scraper.parse_mufg(bad)
+
+    def test_failed_generation_never_replaces_prior_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "data.json"
+            previous = json.dumps({"meta": {}, "stores": []}).encode()
+            output.write_bytes(previous)
+            invalid = self.fixture().replace("いずれの国際ブランドも対象です。", "")
+            with patch.object(scraper, "get_sources", return_value=("", invalid)), patch.object(scraper, "parse_smbc", return_value=[]), patch("sys.argv", ["scraper.py", "--output", str(output)]):
+                with self.assertRaises(ValueError):
+                    scraper.main()
+            self.assertEqual(output.read_bytes(), previous)
 
 
 if __name__ == "__main__":
